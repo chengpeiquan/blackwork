@@ -1,3 +1,9 @@
+## [0.15.1](https://github.com/chengpeiquan/blackwork/compare/blackwork@0.15.0...blackwork@0.15.1) (2026-12-01)
+
+### Bug Fixes
+
+- **sheet:** preserve glass backgrounds during opening and closing, prevent the backdrop from flashing after fade-out, and keep the close button above the content layer; respect reduced-motion preferences ([6506c38](https://github.com/chengpeiquan/blackwork/commit/6506c38))
+
 # [0.15.0](https://github.com/chengpeiquan/blackwork/compare/blackwork@0.14.0...blackwork@0.15.0) (2026-11-15)
 
 ### Features
