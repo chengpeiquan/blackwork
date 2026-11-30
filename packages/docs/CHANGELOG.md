@@ -1,3 +1,17 @@
+# [0.8.0](https://github.com/chengpeiquan/blackwork/compare/docs@0.7.0...docs@0.8.0) (2026-12-01)
+
+### Features
+
+- **toc:** support glass drawers through `MobileDocsToc.appearance`, preserving the default appearance when omitted ([e1b9d43](https://github.com/chengpeiquan/blackwork/commit/e1b9d43))
+
+### Styles
+
+- **typography:** share long-form reading defaults across content and documentation pages: 1rem text, 1.85 line height, 2rem paragraph spacing, and 3rem figure spacing, with tighter spacing inside list items ([bb2709c](https://github.com/chengpeiquan/blackwork/commit/bb2709c))
+
+### Dependencies
+
+- Require `blackwork >=0.15.1` for the glass drawer transition fixes
+
 # [0.7.0](https://github.com/chengpeiquan/blackwork/compare/docs@0.6.1...docs@0.7.0) (2026-11-15)
 
 ### Features
