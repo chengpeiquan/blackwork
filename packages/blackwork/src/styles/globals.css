@@ -360,6 +360,8 @@ input[type='search']::-webkit-search-cancel-button {
   overscroll-behavior: contain;
 }
 .bw-glass-sheet {
+  --bw-sheet-translate-x: calc(-100% - 12px);
+  --bw-sheet-translate-y: 0px;
   inset: 12px auto 12px 12px;
   height: calc(100dvh - 24px);
   width: min(360px, calc(100vw - 24px));
@@ -372,8 +374,49 @@ input[type='search']::-webkit-search-cancel-button {
   box-shadow: 0 24px 80px hsl(0 0% 0% / 0.2);
 }
 .bw-glass-sheet[data-side='right'] {
+  --bw-sheet-translate-x: calc(100% + 12px);
   left: auto;
   right: 12px;
+}
+.bw-glass-sheet[data-side='top'] {
+  --bw-sheet-translate-x: 0px;
+  --bw-sheet-translate-y: calc(-100% - 12px);
+}
+.bw-glass-sheet[data-side='bottom'] {
+  --bw-sheet-translate-x: 0px;
+  --bw-sheet-translate-y: calc(100% + 12px);
+}
+/* Generic enter/exit keyframes animate opacity and interrupt backdrop sampling.
+   Keep the glass material visible throughout the slide by animating transform only. */
+.bw-glass-sheet[data-open] {
+  animation-name: bw-glass-sheet-enter;
+}
+.bw-glass-sheet[data-closed] {
+  animation-name: bw-glass-sheet-exit;
+}
+@keyframes bw-glass-sheet-enter {
+  from {
+    transform: translate3d(
+      var(--bw-sheet-translate-x),
+      var(--bw-sheet-translate-y),
+      0
+    );
+  }
+  to {
+    transform: translate3d(0, 0, 0);
+  }
+}
+@keyframes bw-glass-sheet-exit {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    transform: translate3d(
+      var(--bw-sheet-translate-x),
+      var(--bw-sheet-translate-y),
+      0
+    );
+  }
 }
 .bw-glass-sheet-body {
   position: relative;
@@ -461,7 +504,9 @@ input[type='search']::-webkit-search-cancel-button {
 }
 @media (prefers-reduced-motion: reduce) {
   .bw-glass-dialog[data-open],
-  .bw-glass-dialog[data-closed] {
+  .bw-glass-dialog[data-closed],
+  .bw-glass-sheet[data-open],
+  .bw-glass-sheet[data-closed] {
     animation: none;
   }
   .bw-fluid-lens,

@@ -37,6 +37,8 @@ SheetClose.displayName = 'SheetClose'
 
 const SheetPortal = SheetPrimitive.Portal
 
+// The backdrop can finish before the popup unmounts. Retain the final exit
+// frame so neither surface flashes back to its resting state during teardown.
 const SheetOverlay = React.forwardRef<
   HTMLDivElement,
   SheetPrimitive.Backdrop.Props
@@ -45,7 +47,7 @@ const SheetOverlay = React.forwardRef<
     ref={ref}
     data-slot="sheet-overlay"
     className={cn(
-      'fixed inset-0 z-50 bg-black/80 data-open:animate-in data-closed:animate-out data-closed:fade-out-0 data-open:fade-in-0',
+      'fixed inset-0 z-50 bg-black/80 data-open:animate-in data-closed:animate-out data-closed:fade-out-0 data-open:fade-in-0 data-closed:fill-mode-forwards',
       className,
     )}
     {...props}
@@ -54,7 +56,7 @@ const SheetOverlay = React.forwardRef<
 SheetOverlay.displayName = 'SheetOverlay'
 
 const sheetVariants = cva(
-  'data-closed:duration-300 data-open:duration-500 fixed z-50 gap-4 border-border bg-background p-6 shadow-lg transition ease-in-out data-open:animate-in data-closed:animate-out',
+  'data-closed:duration-300 data-open:duration-500 fixed z-50 gap-4 border-border bg-background p-6 shadow-lg transition ease-in-out data-open:animate-in data-closed:animate-out data-closed:fill-mode-forwards',
   {
     variants: {
       side: {
@@ -116,7 +118,7 @@ const SheetContent = React.forwardRef<HTMLDivElement, SheetContentProps>(
           )}
 
           {closeButtonVisible ? (
-            <SheetPrimitive.Close className="data-open:bg-secondary absolute right-4 top-4 rounded-sm opacity-70 ring-offset-background transition-opacity hover:opacity-100 focus:outline-none focus:ring-2 focus:ring-ring focus:ring-offset-2 disabled:pointer-events-none">
+            <SheetPrimitive.Close className="data-open:bg-secondary absolute right-4 top-4 z-10 rounded-sm opacity-70 ring-offset-background transition-opacity hover:opacity-100 focus:outline-none focus:ring-2 focus:ring-ring focus:ring-offset-2 disabled:pointer-events-none">
               <X className="size-4" />
               <span className="sr-only">Close</span>
             </SheetPrimitive.Close>
