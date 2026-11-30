@@ -51,6 +51,7 @@ export interface DefaultDocsTocProps {
 }
 
 export interface MobileDocsTocProps {
+  appearance?: React.ComponentProps<typeof SheetContent>['appearance']
   className?: string
   headings: DocsTocHeading[]
   minHeadings?: number
@@ -806,6 +807,7 @@ export const DefaultDocsToc: React.FC<DefaultDocsTocProps> = ({
 }
 
 export const MobileDocsToc: React.FC<MobileDocsTocProps> = ({
+  appearance = 'default',
   className,
   headings,
   minHeadings = 1,
@@ -840,6 +842,7 @@ export const MobileDocsToc: React.FC<MobileDocsTocProps> = ({
 
         <SheetContent
           side="right"
+          appearance={appearance}
           className="flex h-dvh flex-col gap-0 p-0 sm:max-w-sm"
         >
           <SheetHeader className="border-b border-border/60 px-6 pb-4 pt-[calc(env(safe-area-inset-top)+1.5rem)] text-left">

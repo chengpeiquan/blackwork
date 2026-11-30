@@ -33,30 +33,46 @@ test('keeps the default outline and renders the shared glass material when reque
   expect(glass.match(/<button\b/gu)).toHaveLength(1)
 })
 
-test('opens the outline with the glass button and closes it after selecting a heading', async () => {
-  vi.stubGlobal('IS_REACT_ACT_ENVIRONMENT', true)
-  const container = document.createElement('div')
-  document.body.appendChild(container)
-  const root = createRoot(container)
+test.each(['default', 'glass'] as const)(
+  'opens the %s outline and closes it after selecting a heading',
+  async (appearance) => {
+    vi.stubGlobal('IS_REACT_ACT_ENVIRONMENT', true)
+    const container = document.createElement('div')
+    document.body.appendChild(container)
+    const root = createRoot(container)
 
-  try {
-    await act(async () => {
-      root.render(<MobileDocsToc headings={headings} triggerVariant="glass" />)
-    })
-    const trigger = container.querySelector<HTMLButtonElement>(
-      '[data-docs-toc-mobile-trigger]',
-    )!
-    await act(async () => trigger.click())
-    expect(trigger.getAttribute('aria-expanded')).toBe('true')
-    const link = document.querySelector<HTMLAnchorElement>(
-      '[role="dialog"] a[href="#overview"]',
-    )
-    expect(link).not.toBeNull()
-    await act(async () => link!.click())
-    expect(trigger.getAttribute('aria-expanded')).toBe('false')
-  } finally {
-    await act(async () => root.unmount())
-    container.remove()
-    vi.unstubAllGlobals()
-  }
-})
+    try {
+      await act(async () => {
+        root.render(
+          <MobileDocsToc
+            headings={headings}
+            triggerVariant="glass"
+            appearance={appearance}
+          />,
+        )
+      })
+      const trigger = container.querySelector<HTMLButtonElement>(
+        '[data-docs-toc-mobile-trigger]',
+      )!
+      await act(async () => trigger.click())
+      expect(trigger.getAttribute('aria-expanded')).toBe('true')
+      const dialog = document.querySelector('[role="dialog"]')!
+      expect(dialog.classList.contains('bw-glass-sheet')).toBe(
+        appearance === 'glass',
+      )
+      expect(dialog.querySelector('[data-material="panel"]') !== null).toBe(
+        appearance === 'glass',
+      )
+      const link = document.querySelector<HTMLAnchorElement>(
+        '[role="dialog"] a[href="#overview"]',
+      )
+      expect(link).not.toBeNull()
+      await act(async () => link!.click())
+      expect(trigger.getAttribute('aria-expanded')).toBe('false')
+    } finally {
+      await act(async () => root.unmount())
+      container.remove()
+      vi.unstubAllGlobals()
+    }
+  },
+)
