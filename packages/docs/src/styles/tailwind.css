@@ -2,6 +2,37 @@
 
 @source './';
 
+@layer utilities {
+  /* Keep long-form reading defaults shared by content pages and docs pages. */
+  .prose[data-docs-region='article-body'] {
+    font-size: 1rem;
+    line-height: 1.85;
+  }
+
+  .prose[data-docs-region='article-body']
+    :where(p):not(:where([class~='not-prose'], [class~='not-prose'] *)) {
+    margin-block: 2rem;
+  }
+
+  .prose[data-docs-region='article-body']
+    :where(figure):not(:where([class~='not-prose'], [class~='not-prose'] *)) {
+    margin-block: 3rem;
+  }
+
+  .prose[data-docs-region='article-body']
+    :where(li p):not(:where([class~='not-prose'], [class~='not-prose'] *)) {
+    margin-block: 0.75em;
+  }
+
+  .prose[data-docs-region='article-body'] > :first-child {
+    margin-top: 0;
+  }
+
+  .prose[data-docs-region='article-body'] > :last-child {
+    margin-bottom: 0;
+  }
+}
+
 @layer components {
   :where(video) {
     background-color: #000;
