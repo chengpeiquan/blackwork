@@ -9,6 +9,7 @@ export interface FluidGlassProps extends React.HTMLAttributes<HTMLDivElement> {
   /** Draw a glass track behind the moving lens. */
   surface?: boolean
   variant?: 'glass' | 'subtle'
+  leaveDelay?: number
 }
 
 const itemSelector = '[data-fluid-glass-item]'
@@ -20,6 +21,7 @@ export const FluidGlass: React.FC<FluidGlassProps> = ({
   className,
   surface = true,
   variant = 'glass',
+  leaveDelay = 0,
   ...props
 }) => {
   const rootRef = useRef<HTMLDivElement>(null)
@@ -39,6 +41,8 @@ export const FluidGlass: React.FC<FluidGlassProps> = ({
     let frame = 0
     let measurement = 0
     let lastTime = 0
+    let leaveTimer: number | undefined
+    const cancelLeave = () => window.clearTimeout(leaveTimer)
 
     const paint = () => {
       if (!current) return
@@ -154,6 +158,7 @@ export const FluidGlass: React.FC<FluidGlassProps> = ({
     })
     const onPointerMove = (event: PointerEvent) => {
       if (event.pointerType === 'touch') return
+      cancelLeave()
       const bounds = root.getBoundingClientRect()
       const x =
         (event.clientX - bounds.left) / (bounds.width / root.offsetWidth || 1) -
@@ -173,11 +178,19 @@ export const FluidGlass: React.FC<FluidGlassProps> = ({
         )
       }
     }
-    const onPointerLeave = () => {
+    const resetHover = () => {
+      cancelLeave()
       hovered = null
       select(resting())
     }
-    const onFocus = () => select(resting())
+    const onPointerLeave = (event: PointerEvent) => {
+      cancelLeave()
+      if (hovered && event.pointerType === 'mouse' && leaveDelay > 0) {
+        leaveTimer = window.setTimeout(resetHover, leaveDelay)
+      } else {
+        resetHover()
+      }
+    }
     const onBlur = () =>
       queueMicrotask(() => {
         if (root.isConnected) select(hovered ?? resting())
@@ -189,28 +202,31 @@ export const FluidGlass: React.FC<FluidGlassProps> = ({
       select(hovered ?? resting())
     }
     root.addEventListener('pointermove', onPointerMove)
+    root.addEventListener('pointerenter', cancelLeave)
     root.addEventListener('pointerleave', onPointerLeave)
-    root.addEventListener('pointercancel', onPointerLeave)
-    root.addEventListener('focusin', onFocus)
+    root.addEventListener('pointercancel', resetHover)
+    root.addEventListener('focusin', resetHover)
     root.addEventListener('focusout', onBlur)
     window.addEventListener('resize', register)
     reduced.addEventListener('change', onMotionChange)
     resize.observe(root)
     register()
     return () => {
+      cancelLeave()
       cancelAnimationFrame(frame)
       cancelAnimationFrame(measurement)
       resize.disconnect()
       mutations.disconnect()
       root.removeEventListener('pointermove', onPointerMove)
+      root.removeEventListener('pointerenter', cancelLeave)
       root.removeEventListener('pointerleave', onPointerLeave)
-      root.removeEventListener('pointercancel', onPointerLeave)
-      root.removeEventListener('focusin', onFocus)
+      root.removeEventListener('pointercancel', resetHover)
+      root.removeEventListener('focusin', resetHover)
       root.removeEventListener('focusout', onBlur)
       window.removeEventListener('resize', register)
       reduced.removeEventListener('change', onMotionChange)
     }
-  }, [])
+  }, [leaveDelay])
 
   return (
     <div
