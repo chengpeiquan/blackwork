@@ -1,3 +1,9 @@
+# [0.16.0](https://github.com/chengpeiquan/blackwork/compare/blackwork@0.15.1...blackwork@0.16.0) (2026-12-07)
+
+### Features
+
+- **fluid-glass:** set `leaveDelay` in milliseconds to keep the hover highlight in place after the mouse leaves; re-entering cancels the reset. The default remains `0` ([b4ea548](https://github.com/chengpeiquan/blackwork/commit/b4ea54872fd2deb3a22d904b53a609d674dcced3)).
+
 ## [0.15.1](https://github.com/chengpeiquan/blackwork/compare/blackwork@0.15.0...blackwork@0.15.1) (2026-12-01)
 
 ### Bug Fixes
