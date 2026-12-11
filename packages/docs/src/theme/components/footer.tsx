@@ -6,11 +6,11 @@ export interface DefaultDocsFooterProps extends DocsThemeFooterSlotProps {
   LinkComponent?: DocsThemeLinkComponent
 }
 
+const year = new Date().getFullYear()
+
 export const DefaultDocsFooter: React.FC<DefaultDocsFooterProps> = ({
   siteTitle,
 }) => {
-  const year = new Date().getFullYear()
-
   return (
     <LayoutFooter
       data-docs-region="footer"

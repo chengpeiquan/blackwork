@@ -24,7 +24,7 @@ const nextLinkMock = vi.hoisted(() =>
   ),
 )
 
-vi.mock('next/link', () => ({
+vi.mock('next/link.js', () => ({
   default: nextLinkMock,
 }))
 

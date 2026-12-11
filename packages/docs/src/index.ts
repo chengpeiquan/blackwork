@@ -1,3 +1,7 @@
+import type { DocsMetadata } from './metadata/create-doc-metadata'
+import type { GenerateMetadataOptions } from './next/metadata'
+import type { DocsPageProps, GenerateStaticParamsOptions } from './next/page'
+
 export { defineConfig } from './config/define-config'
 export { defineDocsConfig } from './config/define-docs-config'
 export { processExportedDocs } from './export/process-exported-docs'
@@ -10,10 +14,6 @@ export { DocsRootLayout } from './next/root-layout'
 export { buildDocsStaticParams } from './routing/build-static-params'
 export { resolveDocsRoute } from './routing/resolve-docs-route'
 export { createDocsSource } from './source/create-docs-source'
-
-import type { DocsMetadata } from './metadata/create-doc-metadata'
-import type { GenerateMetadataOptions } from './next/metadata'
-import type { DocsPageProps, GenerateStaticParamsOptions } from './next/page'
 
 export type {
   CreateDocMetadataOptions,

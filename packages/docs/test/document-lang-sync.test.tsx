@@ -11,7 +11,7 @@ const { usePathname } = vi.hoisted(() => ({
   usePathname: vi.fn(),
 }))
 
-vi.mock('next/navigation', () => ({
+vi.mock('next/navigation.js', () => ({
   usePathname,
 }))
 
