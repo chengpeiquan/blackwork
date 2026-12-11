@@ -5,70 +5,7 @@ import {
   PrimitiveCatalog,
 } from './src/mdx/components/component-catalog'
 import { DocsMdxLink } from './src/mdx/components/docs-mdx-link'
-import {
-  ButtonAsChildExample,
-  ButtonBasicExample,
-  ButtonLoadingExample,
-  ButtonPropsTable,
-  ButtonSizesExample,
-  ButtonVariantsExample,
-} from './src/mdx/examples/button-examples'
-import {
-  DialogBasicExample,
-  DialogPropsTable,
-} from './src/mdx/examples/dialog-examples'
-import {
-  FieldBasicExample,
-  FieldHorizontalExample,
-  FieldInvalidExample,
-  FieldPropsTable,
-} from './src/mdx/examples/field-examples'
-import {
-  FormBasicExample,
-  FormCustomExample,
-  FormFieldsExample,
-  FormPropsTable,
-} from './src/mdx/examples/form-examples'
-import {
-  GlassControlsExample,
-  GlassNavigationExample,
-  GlassPlayground,
-} from './src/mdx/examples/glass-examples'
-import {
-  LayoutFooterExample,
-  LayoutHeaderExample,
-  LayoutHolyGrailExample,
-  LayoutHolyGrailPropsTable,
-  LayoutMainExample,
-  LayoutMainPropsTable,
-  LayoutRootPropsTable,
-  LayoutShellPropsTable,
-} from './src/mdx/examples/layout-examples'
-import {
-  SheetBasicExample,
-  SheetPropsTable,
-  SheetSidesExample,
-} from './src/mdx/examples/sheet-examples'
-import {
-  ThemeBasicExample,
-  ThemeDropdownExample,
-  ThemePropsTable,
-} from './src/mdx/examples/theme-examples'
-import { TopProgressExample } from './src/mdx/examples/top-progress-examples'
-import {
-  WidgetExternalExample,
-  WidgetLanguageExample,
-  WidgetLanguagePropsTable,
-  WidgetQuickSearchExample,
-  WidgetScrollExample,
-  WidgetScrollPropsTable,
-  WidgetSearchExample,
-  WidgetSearchPropsTable,
-  WidgetSocialExample,
-  WidgetSocialPropsTable,
-  WidgetTypographyExample,
-  WidgetTypographyPropsTable,
-} from './src/mdx/examples/widget-examples'
+import { exampleComponents } from './src/mdx/examples/registry'
 import { DocsHeaderSearchAction } from './src/search/docs-search'
 import { HomeShowcasePreview } from './src/showcase/home-showcase-preview'
 
@@ -99,56 +36,11 @@ export const docsConfig = defineDocsConfig({
   },
   mdx: {
     components: {
-      TopProgressExample,
-      GlassControlsExample,
-      GlassNavigationExample,
-      GlassPlayground,
-      ButtonAsChildExample,
-      ButtonBasicExample,
-      ButtonLoadingExample,
-      ButtonPropsTable,
-      ButtonSizesExample,
-      ButtonVariantsExample,
+      ...exampleComponents,
       a: DocsMdxLink,
       Callout,
       ComponentCatalog,
       PrimitiveCatalog,
-      DialogBasicExample,
-      DialogPropsTable,
-      FieldBasicExample,
-      FieldHorizontalExample,
-      FieldInvalidExample,
-      FieldPropsTable,
-      FormBasicExample,
-      FormCustomExample,
-      FormFieldsExample,
-      FormPropsTable,
-      LayoutFooterExample,
-      LayoutHeaderExample,
-      LayoutHolyGrailExample,
-      LayoutHolyGrailPropsTable,
-      LayoutMainExample,
-      LayoutMainPropsTable,
-      LayoutRootPropsTable,
-      LayoutShellPropsTable,
-      SheetBasicExample,
-      SheetPropsTable,
-      SheetSidesExample,
-      ThemeBasicExample,
-      ThemeDropdownExample,
-      ThemePropsTable,
-      WidgetExternalExample,
-      WidgetLanguageExample,
-      WidgetLanguagePropsTable,
-      WidgetQuickSearchExample,
-      WidgetScrollExample,
-      WidgetScrollPropsTable,
-      WidgetSearchExample,
-      WidgetSearchPropsTable,
-      WidgetSocialExample,
-      WidgetSocialPropsTable,
-      WidgetTypographyExample,
-      WidgetTypographyPropsTable,
     },
   },
   theme: {
