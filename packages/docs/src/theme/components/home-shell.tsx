@@ -1,28 +1,13 @@
 import { Badge, Button, Card, CardContent, Separator } from 'blackwork'
 import React from 'react'
-import { defineConfig } from '../../config/define-config'
-import { buildHeaderNavigation } from '../../navigation/build-header-nav'
-import { buildLocaleLinks } from '../../navigation/build-locale-links'
-import { createHomeData } from '../create-home-data'
-import { resolveThemeSlots } from '../slots'
 import { DocsScrollToTop } from './docs-scroll-to-top'
 import { DefaultDocsHeader } from './header'
 import { DefaultDocsLink } from './link'
-import {
-  getPagefindFilterEntries,
-  getPagefindFilters,
-  getThemeLabels,
-  getThemeSocialLinks,
-} from './shell-shared'
-import type { DocsConfig, NormalizedDocsConfig } from '../../config/types'
-import type { DocsSource } from '../../source/types'
-import type { DocsThemeHomeBadgeImage, DocsThemeLocaleLink } from '../types'
+import type { NormalizedDocsConfig } from '../../config/types'
+import type { DocsThemeHomeBadgeImage } from '../types'
+import { getHomeShellData, type DefaultHomeShellProps } from './home-shell-data'
 
-export interface DefaultHomeShellProps {
-  config?: DocsConfig | NormalizedDocsConfig
-  locale: string
-  source: DocsSource
-}
+export type { DefaultHomeShellProps } from './home-shell-data'
 
 const getSiteTitle = (config: NormalizedDocsConfig) =>
   config.site.title || 'Documentation'
@@ -51,64 +36,24 @@ const HomeBadgeImage: React.FC<{ badge: DocsThemeHomeBadgeImage }> = ({
   )
 }
 
-const getLocaleLinks = (
-  config: NormalizedDocsConfig,
-  locale: string,
-  source: DocsSource,
-): DocsThemeLocaleLink[] => {
-  const homeEntry = source.getEntry(locale, [])
-
-  if (homeEntry) {
-    return buildLocaleLinks({
-      config,
-      entry: homeEntry,
-      source,
-    })
-  }
-
-  return source.getLocaleCodes().map((code) => {
-    const definition = Object.values(config.content.locales ?? {}).find(
-      (item) => item.code === code,
-    )
-
-    return {
-      locale: code,
-      href: source.getCanonicalHref(code, []),
-      label: definition?.label,
-      lang: definition?.lang,
-      current: code === locale,
-    }
-  })
-}
-
 export const DefaultHomeShell: React.FC<DefaultHomeShellProps> = ({
   config,
   locale,
   source,
 }) => {
-  const normalizedConfig = defineConfig(config)
-  const home = createHomeData({
-    config: normalizedConfig,
-    locale,
-    source,
-  })
-  const navigation = buildHeaderNavigation({
-    config: normalizedConfig,
-    currentHref: home.homeHref,
-    locale,
-    source,
-  })
-  const localeLinks = getLocaleLinks(normalizedConfig, locale, source)
-  const themeLabels = getThemeLabels(normalizedConfig, locale)
-  const socialLinks = getThemeSocialLinks(normalizedConfig, locale)
-  const slots = resolveThemeSlots(normalizedConfig.slots)
+  const {
+    normalizedConfig,
+    home,
+    navigation,
+    localeLinks,
+    themeLabels,
+    socialLinks,
+    slots,
+    pagefindFilterEntries,
+  } = getHomeShellData({ config, locale, source })
   const HeaderActions = slots.headerActions
   const HomePreview = slots.homePreview
   const LinkComponent = slots.link ?? DefaultDocsLink
-  const pagefindFilters = getPagefindFilters({
-    locale,
-  })
-  const pagefindFilterEntries = getPagefindFilterEntries(pagefindFilters)
 
   return (
     <>

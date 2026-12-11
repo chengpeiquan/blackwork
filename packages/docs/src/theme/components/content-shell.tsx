@@ -1,40 +1,14 @@
 import React from 'react'
-import { defineConfig } from '../../config/define-config'
-import { buildHeaderNavigation } from '../../navigation/build-header-nav'
-import { buildLocaleLinks } from '../../navigation/build-locale-links'
-import { buildPager } from '../../navigation/build-pager'
-import { resolveSidebar } from '../../navigation/resolve-sidebar'
-import { resolveThemeSlots } from '../slots'
 import { DefaultContentLayout } from './content-layout'
 import { DocsScrollToTop } from './docs-scroll-to-top'
 import { DefaultDocsToc, MobileDocsToc } from './docs-toc'
 import { DefaultDocsFooter } from './footer'
 import { DefaultDocsHeader } from './header'
 import { DefaultDocsLink } from './link'
-import {
-  getFooterDescription,
-  getEntrySectionConfig,
-  getEntrySectionKey,
-  getPagefindFilterEntries,
-  getPagefindFilters,
-  getSectionEntries,
-  getSiteTitle,
-  getThemeLabels,
-  getThemeSocialLinks,
-  getTocLabels,
-  getTocHeadings,
-} from './shell-shared'
-import type { DocsConfig, NormalizedDocsConfig } from '../../config/types'
-import type { DocEntry, DocsSource } from '../../source/types'
-import type { HeadingItem } from '@blackwork/machine'
+import { getFooterDescription, getSiteTitle } from './shell-shared'
+import { getEntryShellData, type EntryShellProps } from './entry-shell-data'
 
-export interface DefaultContentShellProps {
-  children: React.ReactNode
-  config?: DocsConfig | NormalizedDocsConfig
-  entry: DocEntry
-  headings?: HeadingItem[]
-  source: DocsSource
-}
+export type DefaultContentShellProps = EntryShellProps
 
 export const DefaultContentShell: React.FC<DefaultContentShellProps> = ({
   children,
@@ -43,53 +17,24 @@ export const DefaultContentShell: React.FC<DefaultContentShellProps> = ({
   headings = [],
   source,
 }) => {
-  const normalizedConfig = defineConfig(config)
-  const entries = source.getEntries(entry.locale)
-  const sectionKey = getEntrySectionKey(entry)
-  const sectionConfig = getEntrySectionConfig(normalizedConfig, entry)
-  const usesManualSidebar = Array.isArray(sectionConfig.sidebar)
-  const sectionEntries = getSectionEntries(entries, entry)
-  const resolvedSidebar = usesManualSidebar
-    ? resolveSidebar({
-        config: normalizedConfig,
-        entries,
-        currentHref: entry.href,
-        sectionKey,
-      })
-    : []
-  const navigation = buildHeaderNavigation({
-    config: normalizedConfig,
-    currentHref: entry.href,
-    locale: entry.locale,
-    source,
-  })
-  const pager = buildPager({
-    entries: sectionEntries,
-    currentHref: entry.href,
-    ...(usesManualSidebar ? { sidebar: resolvedSidebar } : {}),
-  })
-  const localeLinks = buildLocaleLinks({
-    config: normalizedConfig,
-    entry,
-    source,
-  })
-  const tocHeadings = getTocHeadings(headings)
+  const {
+    slots,
+    normalizedConfig,
+    pager,
+    navigation,
+    localeLinks,
+    tocHeadings,
+    tocLabels,
+    themeLabels,
+    socialLinks,
+    homeHref,
+    pagefindFilterEntries,
+  } = getEntryShellData({ config, entry, source, headings }, false)
   const contentTocVisible = tocHeadings.length >= 2
-  const tocLabels = getTocLabels(normalizedConfig, entry.locale)
-  const themeLabels = getThemeLabels(normalizedConfig, entry.locale)
-  const socialLinks = getThemeSocialLinks(normalizedConfig, entry.locale)
-  const homeHref = source.getCanonicalHref(entry.locale, [])
-  const slots = resolveThemeSlots(normalizedConfig.slots)
   const ContentHeaderMeta = slots.contentHeaderMeta
   const HeaderActions = slots.headerActions
   const LinkComponent = slots.link ?? DefaultDocsLink
   const Footer = slots.footer ?? DefaultDocsFooter
-  const pagefindFilters = getPagefindFilters({
-    layout: sectionConfig.layout,
-    locale: entry.locale,
-    section: sectionKey,
-  })
-  const pagefindFilterEntries = getPagefindFilterEntries(pagefindFilters)
   const contentToc = contentTocVisible ? (
     <DefaultDocsToc
       headings={tocHeadings}
