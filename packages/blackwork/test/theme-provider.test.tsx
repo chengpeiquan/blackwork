@@ -1,11 +1,13 @@
-/**
- * @vitest-environment jsdom
- */
-
 import React, { act } from 'react'
 import { hydrateRoot } from 'react-dom/client'
 import { renderToStaticMarkup } from 'react-dom/server'
 import { afterEach, beforeEach, expect, test, vi } from 'vitest'
+import { ThemeProvider, useTheme } from '../src/components/theme/theme-provider'
+import { ThemeScript } from '../src/components/theme/theme-script'
+
+/**
+ * @vitest-environment jsdom
+ */
 
 vi.hoisted(() => {
   Object.defineProperty(window, 'matchMedia', {
@@ -22,9 +24,6 @@ vi.hoisted(() => {
     })),
   })
 })
-
-import { ThemeProvider, useTheme } from '../src/components/theme/theme-provider'
-import { ThemeScript } from '../src/components/theme/theme-script'
 
 const ThemeValue = () => {
   const { theme } = useTheme()
