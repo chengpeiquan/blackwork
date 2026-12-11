@@ -1,4 +1,5 @@
 import { beforeEach, describe, expect, test, vi } from 'vitest'
+import { createSearchClient } from '../src/index'
 
 const events: string[] = []
 
@@ -71,8 +72,6 @@ const { destroy, init, loadPagefindBrowser, options, preload, search } =
 vi.mock('../src/pagefind-browser-loader', () => ({
   loadPagefindBrowser,
 }))
-
-import { createSearchClient } from '../src/index'
 
 describe('createSearchClient', () => {
   beforeEach(() => {

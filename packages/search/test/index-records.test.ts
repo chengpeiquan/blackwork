@@ -1,6 +1,6 @@
 import { relative, resolve, sep } from 'node:path'
-
 import { beforeEach, describe, expect, test, vi } from 'vitest'
+import { indexRecords } from '../src/index'
 
 const { addCustomRecord, close, createIndex, loadPagefind, writeFiles } =
   vi.hoisted(() => {
@@ -51,8 +51,6 @@ const { addCustomRecord, close, createIndex, loadPagefind, writeFiles } =
 vi.mock('../src/pagefind-loader', () => ({
   loadPagefind,
 }))
-
-import { indexRecords } from '../src/index'
 
 describe('indexRecords', () => {
   beforeEach(() => {
