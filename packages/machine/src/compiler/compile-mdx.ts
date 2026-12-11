@@ -10,7 +10,6 @@ import {
   extractHeadings,
 } from './create-processor'
 import type { CompileOptions, CompileResult } from '../types'
-import type { MDXComponents } from 'mdx/types'
 
 const createExcerpt = (body: string) => {
   const [excerpt = ''] = body
@@ -46,7 +45,7 @@ export const compileMdxSource = async (
     components: mergeComponents(
       defaultComponents,
       options.components,
-    ) as MDXComponents,
+    ) as React.ComponentProps<typeof Content>['components'],
   }
   const element = React.createElement(Content, contentProps)
   const jsxElement = React.isValidElement(element) ? element : null
