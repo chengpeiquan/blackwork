@@ -16,16 +16,16 @@
       "outputs": [".next-static/**", ".blackwork/**"]
     },
     "dev": {
-      "dependsOn": ["^build"],
       "cache": false,
+      "dependsOn": ["^build"],
       "persistent": true
     },
     "lint": {
       "dependsOn": ["^lint"]
     },
     "start": {
-      "dependsOn": ["build"],
       "cache": false,
+      "dependsOn": ["build"],
       "persistent": true
     },
     "start:static": {

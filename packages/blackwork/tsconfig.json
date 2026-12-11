@@ -1,17 +1,17 @@
 {
-  "extends": "@bassist/tsconfig/base.json",
   "compilerOptions": {
-    "importHelpers": true,
+    "declaration": true,
     "experimentalDecorators": true,
+    "importHelpers": true,
+    "jsx": "react-jsx",
+    "lib": ["ESNext", "DOM", "DOM.Iterable"],
     "outDir": "./dist",
     "paths": {
       "@/*": ["./src/*"]
     },
-    "types": ["node"],
-    "lib": ["ESNext", "DOM", "DOM.Iterable"],
-    "declaration": true,
-    "jsx": "react-jsx"
+    "types": ["node"]
   },
-  "include": ["src/**/*"],
-  "exclude": ["node_modules", "dist"]
+  "exclude": ["node_modules", "dist"],
+  "extends": "@bassist/tsconfig/base.json",
+  "include": ["src/**/*"]
 }

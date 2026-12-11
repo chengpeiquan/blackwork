@@ -9,7 +9,7 @@
     "build:static": "pnpm run build",
     "start": "pnpm run start:static",
     "start:static": "pnpm dlx serve .next-static --listen 4300",
-    "lint": "pnpm -C .. exec eslint --config eslint.config.js docs --ignore-pattern 'docs/.next*'",
+    "lint": "pnpm -w exec basslint docs",
     "test": "vitest run"
   },
   "dependencies": {
@@ -20,7 +20,7 @@
     "blackwork": "workspace:*",
     "clsx": "^2.1.1",
     "lucide-react": "^1.31.0",
-    "next": "^16.3.1",
+    "next": "^16.5.1",
     "react": "^19.2.8",
     "react-dom": "^19.2.8",
     "shiki": "^4.4.3",
@@ -35,7 +35,7 @@
     "@vitejs/plugin-react": "^6.0.5",
     "postcss": "^8.5.26",
     "tailwindcss": "^4.3.3",
-    "typescript": "^6.0.3",
+    "typescript": "^7.0.2",
     "vitest": "^4.1.10"
   }
 }

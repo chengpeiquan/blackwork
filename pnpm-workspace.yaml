@@ -5,3 +5,7 @@ packages:
 allowBuilds:
   esbuild: true
   unrs-resolver: true
+catalog:
+  typescript: 7.0.2
+overrides:
+  typescript: 'catalog:'
