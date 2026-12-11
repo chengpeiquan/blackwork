@@ -1,10 +1,5 @@
 {
   "$schema": "https://preset.js.org/schema/preset.schema.json",
-  "version": 1,
-  "source": {
-    "repo": "https://github.com/chengpeiquan/blackwork.git",
-    "directory": "apps/docs-starter"
-  },
   "exclude": [
     "src/app/__tests__",
     "src/mdx/components/callout.test.ts",
@@ -12,9 +7,40 @@
     "src/mdx/components/rail-scroll-state.test.ts",
     "vitest.config.ts"
   ],
+  "json": [
+    {
+      "path": "package.json",
+      "value": {
+        "devDependencies": {
+          "@bassist/lint": "^0.1.0",
+          "@vitejs/plugin-react": null,
+          "vitest": null
+        },
+        "scripts": {
+          "build": "NEXT_OUTPUT=export NEXT_DIST_DIR=.next-static next build && pnpm run build:search",
+          "build:search": "node ./scripts/build-search-index.mjs",
+          "build:static": null,
+          "dev": "next dev --port 3300",
+          "lint": "basslint",
+          "lint:fix": "basslint --fix",
+          "start": "pnpm dlx serve .next-static --listen 4300",
+          "start:static": null,
+          "test": null,
+          "typecheck": "tsc --noEmit"
+        }
+      }
+    }
+  ],
+  "packageJson": {
+    "resolveWorkspace": true
+  },
+  "source": {
+    "directory": "apps/docs-starter",
+    "repo": "https://github.com/chengpeiquan/blackwork.git"
+  },
+  "version": 1,
   "write": [
     {
-      "path": "README.md",
       "lines": [
         "# Blackwork Docs",
         "",
@@ -28,6 +54,10 @@
         "```",
         "",
         "Open http://localhost:3300.",
+        "",
+        "Run `pnpm lint` to check the project, `pnpm lint:fix` to apply fixes,",
+        "and `pnpm typecheck` to check TypeScript. Install the Oxc VS Code extension",
+        "for whole-file formatting on save, including Markdown, JSON, and JSONC.",
         "",
         "## Build and preview",
         "",
@@ -47,31 +77,8 @@
         "",
         "Read the [Blackwork documentation](https://ui.chengpeiquan.com/) and",
         "[Create Preset guide](https://preset.js.org/guide/preset-configs/)."
-      ]
+      ],
+      "path": "README.md"
     }
-  ],
-  "json": [
-    {
-      "path": "package.json",
-      "value": {
-        "scripts": {
-          "dev": "next dev --port 3300",
-          "build": "NEXT_OUTPUT=export NEXT_DIST_DIR=.next-static next build && pnpm run build:search",
-          "build:search": "node ./scripts/build-search-index.mjs",
-          "start": "pnpm dlx serve .next-static --listen 4300",
-          "lint": "tsc --noEmit",
-          "build:static": null,
-          "start:static": null,
-          "test": null
-        },
-        "devDependencies": {
-          "@vitejs/plugin-react": null,
-          "vitest": null
-        }
-      }
-    }
-  ],
-  "packageJson": {
-    "resolveWorkspace": true
-  }
+  ]
 }

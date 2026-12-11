@@ -31,13 +31,13 @@ export const DocsRailScroll = ({
   useEffect(() => {
     const root = rootRef.current
 
-    if (!root) return
+    if (!root) return undefined
 
     const viewport = root.querySelector<HTMLElement>(
       '[data-radix-scroll-area-viewport]',
     )
 
-    if (!viewport) return
+    if (!viewport) return undefined
 
     const updateFadeState = () => {
       const nextState = getDocsRailFadeState({

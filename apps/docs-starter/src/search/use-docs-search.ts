@@ -76,14 +76,14 @@ export const useDocsSearch = ({
 
   React.useEffect(() => {
     if (!open) {
-      return
+      return undefined
     }
 
     if (!hasQuery) {
       setItems([])
       setLoading(false)
       setError(undefined)
-      return
+      return undefined
     }
 
     let cancelled = false
