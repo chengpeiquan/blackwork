@@ -1,3 +1,13 @@
+# [0.18.0](https://github.com/chengpeiquan/blackwork/compare/blackwork@0.17.0...blackwork@0.18.0) (2026-12-13)
+
+### Features
+
+- **lint:** enable `blackwork/prefer-controls` from `blackwork/lint` in Oxlint or ESLint to flag native JSX controls and suggest matching Blackwork components. Use `allow` to keep specific tags or input types ([27850ae](https://github.com/chengpeiquan/blackwork/commit/27850ae)).
+
+### Bug Fixes
+
+- **form:** mark `blackwork/form` as a client entry in both ESM and CommonJS so React Server Components can recognize the boundary ([0453762](https://github.com/chengpeiquan/blackwork/commit/0453762)).
+
 # [0.17.0](https://github.com/chengpeiquan/blackwork/compare/blackwork@0.16.0...blackwork@0.17.0) (2026-12-12)
 
 ### Features
