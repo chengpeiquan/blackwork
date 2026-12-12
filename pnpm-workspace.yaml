@@ -15,5 +15,7 @@ catalog:
   '@bassist/tsconfig': ^0.1.1
   '@bassist/utils': ^0.17.0
   typescript: 7.0.2
+minimumReleaseAgeExclude:
+  - '@bassist/*'
 overrides:
   typescript: 'catalog:'
