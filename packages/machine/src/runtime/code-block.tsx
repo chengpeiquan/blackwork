@@ -1,3 +1,5 @@
+'use client'
+
 import { clipboard } from '@bassist/utils'
 import { Button, cn } from 'blackwork'
 import { Check, Copy } from 'lucide-react'
