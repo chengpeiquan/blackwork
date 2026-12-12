@@ -1,3 +1,9 @@
+# [0.17.0](https://github.com/chengpeiquan/blackwork/compare/blackwork@0.16.0...blackwork@0.17.0) (2026-12-12)
+
+### Features
+
+- **content-primitives:** add `Attachment` for files, `Popover` for floating content, `Item` for list entries, `Kbd` for keyboard shortcuts, and `Spinner` and `Skeleton` for loading states ([bb344e5](https://github.com/chengpeiquan/blackwork/commit/bb344e5)).
+
 # [0.16.0](https://github.com/chengpeiquan/blackwork/compare/blackwork@0.15.1...blackwork@0.16.0) (2026-12-07)
 
 ### Features
