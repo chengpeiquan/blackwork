@@ -10,6 +10,7 @@ const config = createBaseConfig({
   entry: {
     index: 'src/index.ts',
     form: 'src/form/index.ts',
+    lint: 'src/lint.ts',
     rsc: 'src/rsc.ts',
   },
 })

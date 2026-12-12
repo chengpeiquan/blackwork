@@ -149,6 +149,7 @@ export const FilePanel = () => {
 'use client'
 
 import {
+  Checkbox,
   Popover,
   PopoverClose,
   PopoverContent,
@@ -163,7 +164,7 @@ export const FileFilters = () => {
       <PopoverContent align="start">
         <PopoverTitle>File filters</PopoverTitle>
         <label>
-          <input type="checkbox" /> Images only
+          <Checkbox /> Images only
         </label>
         <PopoverClose>Done</PopoverClose>
       </PopoverContent>
@@ -171,6 +172,37 @@ export const FileFilters = () => {
   )
 }
 ```
+
+## Linting UI controls
+
+Enable `blackwork/prefer-controls` in `oxlint.config.mts` to flag native controls in your JSX and TSX. The plugin ships with `blackwork`. Basslint uses the same Oxlint configuration.
+
+```ts
+export default {
+  jsPlugins: ['blackwork/lint'],
+  rules: {
+    'blackwork/prefer-controls': 'error',
+  },
+}
+```
+
+The rule suggests `Button`, `Dialog`, `Select`, `Table`, and `Textarea` for their native counterparts. It recommends `RadioGroup` with `RadioGroupItem` for radio inputs, `Checkbox` for checkboxes, `Slider` for ranges, `Button` for button, submit, and reset inputs, and `Input` for other visible fields. It skips hidden inputs and inputs whose type cannot be determined statically. The rule reports suggestions without rewriting event handlers or form behavior.
+
+To keep specific native controls, use `allow` with a tag name or an input type. For example, this permits native tables and date pickers while still checking other inputs:
+
+```ts
+export default {
+  jsPlugins: ['blackwork/lint'],
+  rules: {
+    'blackwork/prefer-controls': [
+      'error',
+      { allow: ['table', 'input[type=date]'] },
+    ],
+  },
+}
+```
+
+For ESLint flat config, import the default export from `blackwork/lint` and register it as `plugins: { blackwork }` alongside the same `rules` in your JSX configuration.
 
 ## Icons
 

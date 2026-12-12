@@ -20,6 +20,9 @@
       "form": [
         "./dist/form.d.ts"
       ],
+      "lint": [
+        "./dist/lint.d.ts"
+      ],
       "rsc": [
         "./dist/rsc.d.ts"
       ],
@@ -41,6 +44,16 @@
       "require": {
         "types": "./dist/form.d.cts",
         "default": "./dist/form.cjs"
+      }
+    },
+    "./lint": {
+      "import": {
+        "types": "./dist/lint.d.mts",
+        "default": "./dist/lint.mjs"
+      },
+      "require": {
+        "types": "./dist/lint.d.cts",
+        "default": "./dist/lint.cjs"
       }
     },
     "./rsc": {
