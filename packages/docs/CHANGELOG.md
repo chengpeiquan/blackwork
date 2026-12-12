@@ -1,3 +1,9 @@
+## [0.8.1](https://github.com/chengpeiquan/blackwork/compare/docs@0.8.0...docs@0.8.1) (2026-12-12)
+
+### Bug Fixes
+
+- **next-adapter:** fix loading the Next.js adapter in native ESM environments without changing the public API ([61b7f1c](https://github.com/chengpeiquan/blackwork/commit/61b7f1c)).
+
 # [0.8.0](https://github.com/chengpeiquan/blackwork/compare/docs@0.7.0...docs@0.8.0) (2026-12-01)
 
 ### Features
