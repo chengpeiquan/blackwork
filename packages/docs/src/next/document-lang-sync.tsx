@@ -1,3 +1,5 @@
+'use client'
+
 import { usePathname } from 'next/navigation.js'
 import { useEffect } from 'react'
 import { resolveDocumentLang } from './resolve-document-lang'
