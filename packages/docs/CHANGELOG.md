@@ -1,3 +1,9 @@
+## [0.8.2](https://github.com/chengpeiquan/blackwork/compare/docs@0.8.1...docs@0.8.2) (2026-12-13)
+
+### Dependencies
+
+- Update `@blackwork/machine` to `0.2.3` to preserve the `CodeBlock` client boundary on server-rendered documentation pages.
+
 ## [0.8.1](https://github.com/chengpeiquan/blackwork/compare/docs@0.8.0...docs@0.8.1) (2026-12-12)
 
 ### Bug Fixes
