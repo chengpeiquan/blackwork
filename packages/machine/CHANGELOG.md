@@ -1,3 +1,9 @@
+## [0.2.3](https://github.com/chengpeiquan/blackwork/compare/machine@0.2.2...machine@0.2.3) (2026-12-13)
+
+### Bug Fixes
+
+- **code-block:** preserve the client boundary around `CodeBlock` when rendering Markdown or MDX on the server. The copy button stays interactive without making the entire page a Client Component ([084e2ea](https://github.com/chengpeiquan/blackwork/commit/084e2ea)).
+
 ## [0.2.2](https://github.com/chengpeiquan/blackwork/compare/machine@0.2.1...machine@0.2.2) (2026-08-22)
 
 ### Bug Fixes
