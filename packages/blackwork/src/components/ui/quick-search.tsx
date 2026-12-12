@@ -9,6 +9,7 @@ import { Slot } from '@/utils/slot'
 import { Button } from './button'
 import { Dialog, DialogClose, DialogContent, DialogTitle } from './dialog'
 import { ScrollArea } from './scroll-area'
+import { Kbd } from './kbd'
 
 const QuickSearchAppearance = React.createContext({
   glass: false,
@@ -64,7 +65,7 @@ const QuickSearchTrigger = ({
       <span className="hidden lg:inline-flex">{label}</span>
       <span className="inline-flex lg:hidden">{shortLabel}</span>
 
-      <kbd
+      <Kbd
         className={cn(
           'pointer-events-none absolute right-[0.3rem] top-[0.3rem] hidden h-5 select-none items-center gap-1 rounded-sm border bg-muted px-1.5 font-mono text-[10px] font-medium text-black opacity-100 shadow-sm sm:flex dark:bg-black dark:text-white',
           appearance === 'glass' && 'bw-glass-shortcut',
@@ -73,7 +74,7 @@ const QuickSearchTrigger = ({
         style={{ fontFamily: 'inherit' }}
       >
         ⌘K
-      </kbd>
+      </Kbd>
     </Button>
   )
 }

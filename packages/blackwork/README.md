@@ -120,6 +120,58 @@ export const ExampleForm = () => {
 }
 ```
 
+### Files, shortcuts, and loading states
+
+Use `Item` for a row with optional `media`, `description`, and `actions`. Use `Attachment` for files: pass a thumbnail through `media`, upload feedback through `statusLabel`, and buttons through `actions`. Your app handles file selection, transfer, and removal.
+
+```tsx
+import { Attachment, Item, Kbd, Skeleton, Spinner } from 'blackwork/rsc'
+
+export const FilePanel = () => {
+  return (
+    <section aria-label="Files">
+      <Item actions={<Kbd>⌘K</Kbd>}>Search files</Item>
+      <Attachment
+        filename="notes.pdf"
+        description="PDF · 240 KB"
+        statusLabel="Uploaded"
+      />
+      <Spinner aria-label="Loading more files" />
+      <Skeleton className="h-10 w-full" />
+    </section>
+  )
+}
+```
+
+### Popovers
+
+```tsx
+'use client'
+
+import {
+  Popover,
+  PopoverClose,
+  PopoverContent,
+  PopoverTitle,
+  PopoverTrigger,
+} from 'blackwork'
+
+export const FileFilters = () => {
+  return (
+    <Popover>
+      <PopoverTrigger>Filter files</PopoverTrigger>
+      <PopoverContent align="start">
+        <PopoverTitle>File filters</PopoverTitle>
+        <label>
+          <input type="checkbox" /> Images only
+        </label>
+        <PopoverClose>Done</PopoverClose>
+      </PopoverContent>
+    </Popover>
+  )
+}
+```
+
 ## Icons
 
 `blackwork/icons` is removed. Import generic icons from [`lucide-react`](https://lucide.dev) in your app:
