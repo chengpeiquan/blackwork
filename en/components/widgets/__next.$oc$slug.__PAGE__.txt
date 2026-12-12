@@ -1,0 +1,29 @@
+2:"$Sreact.fragment"
+3:"/_next/static/chunks/1xmltx0-pewyt.js"
+4:"/_next/static/chunks/0syju83ti94p4.js"
+5:"/_next/static/chunks/1g-ya_a2i9j1-.js"
+6:"/_next/static/chunks/3ckqln0_hlyag.js"
+7:I[35635,["$3","$4","$5","$6"],"default"]
+8:I[35792,["$3","$4","$5","$6"],"default"]
+d:I[90743,["$3","$4","$5","$6"],"LayoutMain"]
+e:I[90743,["$3","$4","$5","$6"],"Button"]
+f:I[8245,["$3","$4","$5","$6"],""]
+10:I[73415,["$3","$4","$5","$6"],"OutletBoundary"]
+11:"$Sreact.suspense"
+14:"ViewportBoundary"
+15:I[73415,["$3","$4","$5","$6"],"$14"]
+16:"MetadataBoundary"
+17:I[73415,["$3","$4","$5","$6"],"$16"]
+a:X
+a:C
+b:X
+c:[["children",{"s":"__PAGE__","h":160,"d":{"r":["$","$2","c",{"children":[["$","$Ld",null,{"className":"items-center justify-center py-20","children":[["$","meta",null,{"httpEquiv":"refresh","content":"0;url=/components/widgets"}],["$","div",null,{"className":"mx-auto flex max-w-xl flex-col items-center gap-4 text-center","children":[["$","h1",null,{"className":"text-balance text-3xl font-semibold text-foreground","children":"Redirecting to the canonical URL"}],["$","p",null,{"className":"text-pretty text-muted-foreground","children":"The default locale no longer appears in the public path. You will be sent to the canonical page automatically."}],["$","$Le",null,{"asChild":true,"children":["$","$Lf",null,{"href":"/components/widgets","children":"Continue now"}]}]]}]]}],null,["$","$L10",null,{"children":["$","$11",null,{"name":"Next.MetadataOutlet","children":"$@12"}]}]]}],"p":"$@13","v":null,"s":"$b"}}]]
+1:[["children",{"s":{"n":"slug","t":"oc","k":"en/components/widgets","s":[]},"h":131136,"d":{"r":["$","$2","c",{"children":[null,["$","$L7",null,{"parallelRouterKey":"children","template":["$","$L8",null,{}]}]]}],"p":"$@9","v":"$a","s":"$b"},"c":"$Qc"}]]
+0:{"t":{"t":{"s":"","h":262160,"c":"$Q1"},"h":{"r":["$","$2","h",{"children":[null,["$","$L15",null,{"children":[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1"}]]}],["$","$L17",null,{"children":[["$","div",null,{"hidden":true,"children":["$","$11",null,{"name":"Next.Metadata","children":[["$","title","0",{"children":"Widgets | Blackwork"}],["$","meta","1",{"name":"description","content":"Language controls, search inputs, social links, and typography for content sites."}],["$","meta","2",{"name":"robots","content":"noindex, follow"}],["$","link","3",{"rel":"canonical","href":"https://ui.chengpeiquan.com/components/widgets/"}],["$","link","4",{"rel":"alternate","hrefLang":"en-US","href":"https://ui.chengpeiquan.com/components/widgets/"}],["$","link","5",{"rel":"alternate","hrefLang":"zh-CN","href":"https://ui.chengpeiquan.com/zh/components/widgets/"}]]}]}],null]}],null]}],"p":"$@18","v":null,"s":"$b"}},"u":"$@19","b":"2LZrJlmAhnSpy3f5Mm-vy"}
+12:null
+19:true
+b:300
+b:C
+9:"$undefined"
+18:"$undefined"
+13:"$undefined"
