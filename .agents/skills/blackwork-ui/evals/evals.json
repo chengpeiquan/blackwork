@@ -40,6 +40,19 @@
       "files": [],
       "id": 3,
       "prompt": "Review and fix a cramped Blackwork toolbar where the page title duplicates a panel title, copy/reset/download icons have no labels, gaps are inconsistent, and the light canvas looks accidental in dark mode."
+    },
+    {
+      "expectations": [
+        "Uses Blackwork Select for each filter and displays labels instead of internal values, including after reset",
+        "Uses labeled RadioGroupItem options in a RadioGroup and a labeled Checkbox inside the creation dialog",
+        "Uses Blackwork controls for actions and reviews changed JSX for native controls, explaining any necessary exceptions",
+        "Checks that summary, filters and results share a visible starting edge and that select triggers and action buttons have matching rendered heights",
+        "Verifies keyboard selection, filtering, reset and narrow-screen wrapping with long labels"
+      ],
+      "expected_output": "A task list with aligned controls, working filters, and an accessible creation dialog that uses the installed Blackwork API.",
+      "files": [],
+      "id": 4,
+      "prompt": "In this Blackwork app, add a task summary, status and priority dropdown filters, a reset action and a task table. Add a Create task dialog with two mutually exclusive scheduling choices and an optional email notification checkbox. Support long translated labels on mobile."
     }
   ],
   "skill_name": "blackwork-ui"

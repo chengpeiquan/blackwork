@@ -18,7 +18,7 @@ The result should remain easy to find. On desktop, a proven starting layout is a
 - Group related settings in a bounded panel with a compact title. Use a shared settings-panel wrapper when multiple groups repeat the same header/content structure.
 - Keep panel titles around normal body or small-heading scale. A settings panel is not a hero.
 - Put header actions in one stable row; allow labels to wrap or move below the title when width is insufficient.
-- Use the control that matches the value: toggles for booleans, segmented/toggle groups for a few exclusive modes, selects or menus for larger option sets, sliders/steppers/inputs for numbers, and swatches for color.
+- Use `RadioGroup` for a few mutually exclusive form options, `ToggleGroup` for tool modes, `Select` for a list of values, and `DropdownMenu` for commands. Give each group an accessible name and each option a label.
 - Avoid duplicating the same setting in the toolbar and panel unless the toolbar is a deliberate shortcut with synchronized state.
 - Keep destructive/reset actions visually separate from the primary save/export action.
 
@@ -27,7 +27,69 @@ The result should remain easy to find. On desktop, a proven starting layout is a
 - Use compact icon buttons for familiar actions such as copy, reset, zoom, undo, redo, or download. Use text or icon-plus-text for the primary command when recognition matters.
 - Keep every icon-only control square and stable in size. Add an accessible name and a tooltip; the tooltip describes the action or the reason a disabled action is unavailable.
 - Group related tools with a small consistent gap. Use separators only between meaningful groups.
-- Do not mix multiple arbitrary button heights in one toolbar.
+- Put page padding on one shared container for the heading, summary, filters, and results. Compare the first visible text or control in each row, not just the wrapper edges. Remove duplicate insets before adding offsets.
+- Match the visible controls, including `SelectTrigger`. In Blackwork 0.17, `Input`, `SelectTrigger`, and the default `Button` use `h-10`; `Button` with `size="sm"` uses `h-9`. Start with the matching defaults. For compact rows, use one shared height across the row and verify it in the installed version.
+
+### Controlled Filter Row
+
+Keep the filter value in the parent that queries or filters the results. Use the same options for the displayed label and menu. `onValueChange` receives a value, not a DOM event. Here, clearing the selection restores the unfiltered view.
+
+```tsx
+import {
+  Button,
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from 'blackwork'
+
+const statuses = [
+  { value: 'all', label: 'All statuses' },
+  { value: 'running', label: 'Running' },
+  { value: 'paused', label: 'Paused' },
+] as const
+
+type Status = (typeof statuses)[number]['value']
+
+interface FilterToolbarProps {
+  status: Status
+  onStatusChange: (status: Status) => void
+  onCreate: () => void
+}
+
+const FilterToolbar = ({
+  status,
+  onStatusChange,
+  onCreate,
+}: FilterToolbarProps) => (
+  <div className="flex flex-wrap items-center gap-2">
+    <Select<Status>
+      items={statuses}
+      value={status}
+      onValueChange={(value) => onStatusChange(value ?? 'all')}
+    >
+      <SelectTrigger aria-label="Task status" className="w-full sm:w-48">
+        <SelectValue />
+      </SelectTrigger>
+      <SelectContent>
+        {statuses.map(({ value, label }) => (
+          <SelectItem key={value} value={value}>
+            {label}
+          </SelectItem>
+        ))}
+      </SelectContent>
+    </Select>
+    <Button
+      type="button"
+      className="w-full sm:ml-auto sm:w-auto"
+      onClick={onCreate}
+    >
+      Create task
+    </Button>
+  </div>
+)
+```
 
 ## Canvas And Preview
 

@@ -1,6 +1,6 @@
 ---
 name: blackwork-ui
-description: Design, build, or review polished React interfaces that consume the Blackwork UI package. Use for Blackwork page composition, content sites, product pages, settings panels, visual tools, responsive layout, dark mode, or UI quality work; use the shadcn skill separately for upstream shadcn CLI and registry operations.
+description: Design, build, or review React interfaces that use Blackwork, including forms, filters, tables, toolbars, content sites, settings panels, and visual tools. Use for component selection, alignment, responsive layout, dark mode, and UI quality checks. Use the shadcn skill separately for upstream CLI and registry operations.
 ---
 
 # Blackwork UI
@@ -18,10 +18,27 @@ Before changing UI:
 
 Read [references/package-contract.md](references/package-contract.md) when selecting imports, configuring styles/theme, using RSC or forms, or handling version differences.
 
+## Choose Controls
+
+In consumer UI, use the installed Blackwork component or a project wrapper built on it whenever it covers the interaction. This includes simple fields, filters, and controls inside dialogs. Do not recreate them with native elements and utility classes.
+
+| Native control or task      | Blackwork composition                                                                                                  |
+| --------------------------- | ---------------------------------------------------------------------------------------------------------------------- |
+| `select`                    | `Select` with `SelectTrigger`, `SelectValue`, `SelectContent`, and `SelectItem`; use `Combobox` for searchable choices |
+| `input[type=radio]`         | `RadioGroup` with labeled `RadioGroupItem` options                                                                     |
+| `input[type=checkbox]`      | `Checkbox` for selection; `Switch` for an immediate on/off setting                                                     |
+| Text, number, or date input | `Input` with the appropriate `type`; use `InputGroup` for attached controls                                            |
+| `textarea`                  | `Textarea`                                                                                                             |
+| `button`                    | `Button` for commands; keep links for navigation                                                                       |
+| `dialog`                    | `Dialog` or `AlertDialog` for a decision that requires a response                                                      |
+| Data `table`                | `Table` with its header, body, row, and cell components                                                                |
+
+Check the installed exports before declaring a gap. Keep native markup when the user requires it or the component cannot provide a required behavior, such as a platform-native picker. Explain the specific reason in the handoff. These rules apply to authored controls, not hidden form fields, component internals, or rendered HTML.
+
 ## Compose the Interface
 
 - Set hierarchy and responsive behavior before polishing individual controls.
-- Use existing Blackwork components and variants first. Use Tailwind utilities for layout and responsive composition; add traditional CSS only for theme tokens, prose, third-party integration, browser-specific behavior, or effects Tailwind cannot express clearly.
+- Use Blackwork variants for appearance and Tailwind utilities for layout and responsive composition. Add traditional CSS only for theme tokens, prose, third-party integration, browser-specific behavior, or effects Tailwind cannot express clearly.
 - Use semantic theme tokens for application chrome. Raw colors are acceptable only for an intentional brand, data, status, or generated-output color.
 - Keep one visible page title. Panel headings describe their local group and use compact typography.
 - Use cards for bounded groups of controls or repeated self-contained items. Do not wrap whole page sections in cards, nest cards, or turn every region into a card.
@@ -42,10 +59,13 @@ Blackwork and shadcn have different ownership boundaries:
 
 ## Verify the Result
 
+Before handoff, inspect all changed consumer JSX, including secondary panels and dialogs. Run `rg -n '<(select|input|textarea|button|dialog|table)\b'` with the changed JSX/TSX paths or use the editor's equivalent search. Review each match against the table above; replace avoidable native controls and account for exceptions.
+
 For a material UI change, inspect the rendered result rather than treating type-checking as visual validation.
 
 - Check at least one representative desktop and mobile viewport.
 - Check light and dark modes when the product supports them.
+- Compare the visible edges of adjacent sections and the rendered heights of inputs, select triggers, and action buttons in each row. Recheck after labels wrap or values change.
 - Confirm no overlap, clipping, accidental horizontal page scroll, unstable resizing, or unreadable text.
 - Confirm the primary task is visible without hunting, tab order follows the visual order, and icon actions expose names/tooltips.
 - For fixed-format previews or canvases, verify the real content renders, retains its aspect ratio, and remains usable at narrow widths.
