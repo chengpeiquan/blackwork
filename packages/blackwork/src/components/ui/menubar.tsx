@@ -37,25 +37,29 @@ const Menubar = React.forwardRef<HTMLDivElement, MenubarPrimitive.Props>(
 )
 Menubar.displayName = 'Menubar'
 
-function MenubarMenu(props: React.ComponentProps<typeof DropdownMenu>) {
+const MenubarMenu = (props: React.ComponentProps<typeof DropdownMenu>) => {
   return <DropdownMenu data-slot="menubar-menu" {...props} />
 }
 
-function MenubarGroup(props: React.ComponentProps<typeof DropdownMenuGroup>) {
+const MenubarGroup = (
+  props: React.ComponentProps<typeof DropdownMenuGroup>,
+) => {
   return <DropdownMenuGroup data-slot="menubar-group" {...props} />
 }
 
-function MenubarPortal(props: React.ComponentProps<typeof DropdownMenuPortal>) {
+const MenubarPortal = (
+  props: React.ComponentProps<typeof DropdownMenuPortal>,
+) => {
   return <DropdownMenuPortal data-slot="menubar-portal" {...props} />
 }
 
-function MenubarRadioGroup(
+const MenubarRadioGroup = (
   props: React.ComponentProps<typeof DropdownMenuRadioGroup>,
-) {
+) => {
   return <DropdownMenuRadioGroup data-slot="menubar-radio-group" {...props} />
 }
 
-function MenubarSub(props: React.ComponentProps<typeof DropdownMenuSub>) {
+const MenubarSub = (props: React.ComponentProps<typeof DropdownMenuSub>) => {
   return <DropdownMenuSub data-slot="menubar-sub" {...props} />
 }
 

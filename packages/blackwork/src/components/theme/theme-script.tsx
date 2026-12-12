@@ -63,9 +63,9 @@ export const themeScript = (storageKey, defaultTheme) => {
  *   defaultTheme: 'dark',
  *   }
  *
- *   export default function RootLayout({
+ *   const RootLayout = ({
  *   children,
- *   }: Readonly<{ children: React.ReactNode }>) {
+ *   }: Readonly<{ children: React.ReactNode }>) => {
  *   return (
  *   <html lang="en" suppressHydrationWarning>
  *   <head>
@@ -79,6 +79,7 @@ export const themeScript = (storageKey, defaultTheme) => {
  *   </html>
  *   )
  *   }
+ *   export default RootLayout
  *   ```
  *
  * @see https://en.wikipedia.org/wiki/Flash_of_unstyled_content

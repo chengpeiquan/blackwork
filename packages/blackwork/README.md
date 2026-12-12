@@ -58,7 +58,7 @@ import {
   LayoutMain,
 } from 'blackwork/rsc'
 
-export default function Page() {
+const Page = () => {
   return (
     <LayoutMain>
       <Alert>
@@ -73,6 +73,8 @@ export default function Page() {
     </LayoutMain>
   )
 }
+
+export default Page
 ```
 
 In client components:
@@ -94,7 +96,7 @@ import {
 // Form (TanStack Form + Field)
 import { FieldGroup, Form, useAppForm } from 'blackwork/form'
 
-export function ExampleForm() {
+export const ExampleForm = () => {
   const form = useAppForm({
     defaultValues: { email: '' },
     onSubmit: async ({ value }) => {
