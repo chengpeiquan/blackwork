@@ -28,10 +28,10 @@
     "format:check": "oxfmt --check ."
   },
   "devDependencies": {
-    "@bassist/build-config": "^0.2.0",
-    "@bassist/changelog": "^0.3.0",
-    "@bassist/commit": "^0.1.1",
-    "@bassist/lint": "^0.1.0",
+    "@bassist/build-config": "catalog:",
+    "@bassist/changelog": "catalog:",
+    "@bassist/commit": "catalog:",
+    "@bassist/lint": "catalog:",
     "@tsdown/css": "^0.23.10",
     "typescript": "catalog:",
     "husky": "^9.1.7",

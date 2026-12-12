@@ -13,7 +13,7 @@
     "test": "vitest run"
   },
   "dependencies": {
-    "@bassist/utils": "^0.17.0",
+    "@bassist/utils": "catalog:",
     "@blackwork/docs": "workspace:*",
     "@blackwork/search": "workspace:*",
     "blackwork": "workspace:*",
