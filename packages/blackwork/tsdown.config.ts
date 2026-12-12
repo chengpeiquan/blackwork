@@ -12,4 +12,10 @@ const baseConfig = createBaseConfig({
   format: [BundleFormat.CJS, BundleFormat.ESM],
 })
 
-export default defineConfig(baseConfig)
+export default defineConfig({
+  ...baseConfig,
+  outputOptions: {
+    intro: ({ isEntry, name }) =>
+      isEntry && ['index', 'form'].includes(name) ? '"use client";' : '',
+  },
+})

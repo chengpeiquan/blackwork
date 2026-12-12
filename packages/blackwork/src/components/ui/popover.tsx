@@ -1,5 +1,3 @@
-'use client'
-
 import { Popover as Primitive } from '@base-ui/react/popover'
 import { cn } from '@/utils'
 import { splitAsChild, type AsChildProps } from '@/utils/as-child'

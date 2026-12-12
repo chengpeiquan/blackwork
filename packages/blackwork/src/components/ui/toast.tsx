@@ -1,5 +1,3 @@
-'use client'
-
 import React from 'react'
 import { Toaster as Sonner, toast } from 'sonner'
 import { type Theme, useTheme } from '../theme'

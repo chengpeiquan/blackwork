@@ -1,5 +1,3 @@
-'use client'
-
 import { isBrowser, isFunction } from '@bassist/utils'
 import { Search, X } from 'lucide-react'
 import * as React from 'react'

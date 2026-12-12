@@ -1,5 +1,3 @@
-'use client'
-
 import { createFormHook } from '@tanstack/react-form'
 import * as React from 'react'
 

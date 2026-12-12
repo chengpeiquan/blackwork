@@ -1,5 +1,3 @@
-'use client'
-
 import React, { useEffect, useRef } from 'react'
 import { cn } from '@/utils'
 import { type FluidRect, nearestRect, springStep } from './fluid-glass-math'

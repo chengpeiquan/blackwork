@@ -1,5 +1,3 @@
-'use client'
-
 import { Radio } from '@base-ui/react/radio'
 import { RadioGroup as RadioGroupPrimitive } from '@base-ui/react/radio-group'
 import { Circle } from 'lucide-react'

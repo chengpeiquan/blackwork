@@ -1,5 +1,3 @@
-'use client'
-
 import { Dialog as SheetPrimitive } from '@base-ui/react/dialog'
 import { type VariantProps, cva } from 'class-variance-authority'
 import { X } from 'lucide-react'
