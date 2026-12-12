@@ -2,6 +2,7 @@
 
 ## UI Composition Rules
 
+- Define React function components with named `const` arrow functions, including in usage examples. Keep `forwardRef` and `memo` wrappers where needed.
 - Prefer existing `blackwork` components and layouts for shared UI.
 - Do not hand-roll downstream UI in `packages/docs`, `apps/*`, or other consumers when an equivalent `blackwork` component already exists.
 - If a shared component is close but not sufficient, extend the `blackwork` component first, then consume that extension from downstream packages.
