@@ -14,7 +14,7 @@ const buttonGroupVariants = cva(
         horizontal:
           '*:data-slot:rounded-none [&>[data-slot]:first-child]:rounded-l-md [&>[data-slot]:last-child]:rounded-r-md [&>[data-slot]~[data-slot]]:border-l-0',
         vertical:
-          '*:data-slot:rounded-none flex-col [&>[data-slot]:first-child]:rounded-t-md [&>[data-slot]:last-child]:rounded-b-md [&>[data-slot]~[data-slot]]:border-t-0',
+          'flex-col *:data-slot:rounded-none [&>[data-slot]:first-child]:rounded-t-md [&>[data-slot]:last-child]:rounded-b-md [&>[data-slot]~[data-slot]]:border-t-0',
       },
     },
     defaultVariants: {

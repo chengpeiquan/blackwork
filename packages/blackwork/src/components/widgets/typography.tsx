@@ -40,7 +40,7 @@ export const Paragraph: React.FC<TypographyBaseProps> = ({
   className,
   children,
 }) => {
-  const cls = cn('leading-7 [&:not(:first-child)]:mt-6', className)
+  const cls = cn('leading-7 not-first:mt-6', className)
 
   return <p className={cls}>{children}</p>
 }

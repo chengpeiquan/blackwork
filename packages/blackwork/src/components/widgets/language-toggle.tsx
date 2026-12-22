@@ -28,7 +28,7 @@ export interface LanguageToggleProps {
 const isSingle = (v: unknown): v is LanguageToggleOption => isObject(v)
 
 const DefaultIcon: React.FC = () => (
-  <Languages className="size-5 rotate-0 scale-100 transition-all" />
+  <Languages className="size-5 scale-100 rotate-0 transition-all" />
 )
 
 export const LanguageToggle: React.FC<LanguageToggleProps> = ({

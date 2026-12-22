@@ -69,7 +69,7 @@ const MenubarTrigger = React.forwardRef<
     ref={ref}
     data-slot="menubar-trigger"
     className={cn(
-      'data-open:bg-accent data-open:text-accent-foreground flex cursor-default select-none items-center rounded-sm px-3 py-1.5 text-sm font-medium outline-none focus:bg-accent focus:text-accent-foreground',
+      'flex cursor-default items-center rounded-sm px-3 py-1.5 text-sm font-medium outline-none select-none focus:bg-accent focus:text-accent-foreground data-open:bg-accent data-open:text-accent-foreground',
       className,
     )}
     {...props}
@@ -145,7 +145,7 @@ const MenubarCheckboxItem = React.forwardRef<
     ref={ref}
     data-slot="menubar-checkbox-item"
     className={cn(
-      'data-disabled:pointer-events-none data-disabled:opacity-50 relative flex cursor-default select-none items-center rounded-sm py-1.5 pl-8 pr-2 text-sm outline-none focus:bg-accent focus:text-accent-foreground',
+      'relative flex cursor-default items-center rounded-sm py-1.5 pr-2 pl-8 text-sm outline-none select-none focus:bg-accent focus:text-accent-foreground data-disabled:pointer-events-none data-disabled:opacity-50',
       className,
     )}
     checked={checked}
@@ -169,7 +169,7 @@ const MenubarRadioItem = React.forwardRef<
     ref={ref}
     data-slot="menubar-radio-item"
     className={cn(
-      'data-disabled:pointer-events-none data-disabled:opacity-50 relative flex cursor-default select-none items-center rounded-sm py-1.5 pl-8 pr-2 text-sm outline-none focus:bg-accent focus:text-accent-foreground',
+      'relative flex cursor-default items-center rounded-sm py-1.5 pr-2 pl-8 text-sm outline-none select-none focus:bg-accent focus:text-accent-foreground data-disabled:pointer-events-none data-disabled:opacity-50',
       className,
     )}
     {...props}

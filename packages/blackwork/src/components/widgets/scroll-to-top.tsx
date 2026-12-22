@@ -19,7 +19,7 @@ export const ScrollToTop: React.FC<ScrollToTopProps> = ({
   variant = 'ghost',
   style,
 }) => {
-  const cls = cn('fixed bottom-3 right-3 z-10 size-10 select-none', className)
+  const cls = cn('fixed right-3 bottom-3 z-10 size-10 select-none', className)
 
   const scrollToTop = () => {
     if (isBrowser) {

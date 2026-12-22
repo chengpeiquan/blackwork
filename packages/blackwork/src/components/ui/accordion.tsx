@@ -49,10 +49,10 @@ const AccordionContent = React.forwardRef<
   <AccordionPrimitive.Panel
     ref={ref}
     data-slot="accordion-content"
-    className="data-closed:animate-accordion-up data-open:animate-accordion-down overflow-hidden text-sm transition-all"
+    className="overflow-hidden text-sm transition-all data-closed:animate-accordion-up data-open:animate-accordion-down"
     {...props}
   >
-    <div className={cn('pb-4 pt-0', className)}>{children}</div>
+    <div className={cn('pt-0 pb-4', className)}>{children}</div>
   </AccordionPrimitive.Panel>
 ))
 

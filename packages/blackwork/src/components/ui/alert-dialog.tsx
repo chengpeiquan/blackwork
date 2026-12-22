@@ -29,7 +29,7 @@ const AlertDialogOverlay = React.forwardRef<
     ref={ref}
     data-slot="alert-dialog-overlay"
     className={cn(
-      'fixed inset-0 z-50 bg-black/80 fill-mode-both duration-200 motion-safe:data-open:animate-in motion-safe:data-closed:animate-out data-closed:fade-out-0 data-open:fade-in-0 motion-reduce:animate-none',
+      'fixed inset-0 z-50 bg-black/80 duration-200 fill-mode-both data-closed:fade-out-0 data-open:fade-in-0 motion-safe:data-closed:animate-out motion-safe:data-open:animate-in motion-reduce:animate-none',
       className,
     )}
     {...props}
@@ -47,7 +47,7 @@ const AlertDialogContent = React.forwardRef<
       ref={ref}
       data-slot="alert-dialog-content"
       className={cn(
-        '-translate-1/2 fixed left-1/2 top-1/2 z-50 grid w-full max-w-lg gap-4 border bg-background p-6 shadow-lg fill-mode-both duration-200 motion-safe:data-open:animate-in motion-safe:data-closed:animate-out data-closed:fade-out-0 data-open:fade-in-0 data-closed:zoom-out-95 data-open:zoom-in-95 motion-reduce:animate-none sm:rounded-lg',
+        'fixed top-1/2 left-1/2 z-50 grid w-full max-w-lg -translate-1/2 gap-4 border bg-background p-6 shadow-lg duration-200 fill-mode-both data-closed:fade-out-0 data-closed:zoom-out-95 data-open:fade-in-0 data-open:zoom-in-95 motion-safe:data-closed:animate-out motion-safe:data-open:animate-in motion-reduce:animate-none sm:rounded-lg',
         className,
       )}
       {...props}

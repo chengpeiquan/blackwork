@@ -55,7 +55,7 @@ const NavigationMenuItem = React.forwardRef<
 NavigationMenuItem.displayName = 'NavigationMenuItem'
 
 const navigationMenuTriggerStyle = cva(
-  'data-open:bg-accent/50 data-open:text-accent-foreground data-open:hover:bg-accent data-open:focus:bg-accent group inline-flex h-10 w-max items-center justify-center rounded-md bg-background px-4 py-2 text-sm font-medium transition-colors hover:bg-accent hover:text-accent-foreground focus:bg-accent focus:text-accent-foreground focus:outline-none disabled:pointer-events-none disabled:opacity-50',
+  'group inline-flex h-10 w-max items-center justify-center rounded-md bg-background px-4 py-2 text-sm font-medium transition-colors hover:bg-accent hover:text-accent-foreground focus:bg-accent focus:text-accent-foreground focus:outline-none disabled:pointer-events-none disabled:opacity-50 data-open:bg-accent/50 data-open:text-accent-foreground data-open:hover:bg-accent data-open:focus:bg-accent',
 )
 
 const NavigationMenuTrigger = React.forwardRef<
@@ -70,7 +70,7 @@ const NavigationMenuTrigger = React.forwardRef<
   >
     {children}{' '}
     <ChevronDown
-      className="group-data-open:rotate-180 relative top-px ml-1 size-3 transition duration-200"
+      className="relative top-px ml-1 size-3 transition duration-200 group-data-open:rotate-180"
       aria-hidden="true"
     />
   </NavigationMenuPrimitive.Trigger>
@@ -85,7 +85,7 @@ const NavigationMenuContent = React.forwardRef<
     ref={ref}
     data-slot="navigation-menu-content"
     className={cn(
-      'data-ending-style:opacity-0 data-starting-style:opacity-0 h-full w-auto transition-[opacity,transform] md:w-auto',
+      'h-full w-auto transition-[opacity,transform] data-ending-style:opacity-0 data-starting-style:opacity-0 md:w-auto',
       className,
     )}
     {...props}
@@ -128,10 +128,10 @@ const NavigationMenuViewport = React.forwardRef<
         sideOffset={sideOffset}
         align={align}
         alignOffset={alignOffset}
-        className={cn('absolute left-0 top-full isolate z-50', className)}
+        className={cn('absolute top-full left-0 isolate z-50', className)}
         {...props}
       >
-        <NavigationMenuPrimitive.Popup className="relative mt-1.5 origin-top overflow-hidden rounded-md border bg-popover text-popover-foreground shadow-lg data-open:animate-in data-closed:animate-out data-closed:zoom-out-95 data-open:zoom-in-90">
+        <NavigationMenuPrimitive.Popup className="relative mt-1.5 origin-top overflow-hidden rounded-md border bg-popover text-popover-foreground shadow-lg data-closed:animate-out data-closed:zoom-out-95 data-open:animate-in data-open:zoom-in-90">
           <NavigationMenuPrimitive.Viewport className="relative size-full overflow-hidden" />
         </NavigationMenuPrimitive.Popup>
       </NavigationMenuPrimitive.Positioner>
@@ -148,7 +148,7 @@ const NavigationMenuIndicator = React.forwardRef<
     ref={ref}
     data-slot="navigation-menu-indicator"
     className={cn(
-      'z-1 top-full flex h-1.5 items-end justify-center overflow-hidden data-hidden:fade-out data-visible:fade-in',
+      'top-full z-1 flex h-1.5 items-end justify-center overflow-hidden data-hidden:fade-out data-visible:fade-in',
       className,
     )}
     {...props}

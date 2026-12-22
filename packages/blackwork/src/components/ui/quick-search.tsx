@@ -65,7 +65,7 @@ const QuickSearchTrigger = ({
 
       <Kbd
         className={cn(
-          'pointer-events-none absolute right-[0.3rem] top-[0.3rem] hidden h-5 select-none items-center gap-1 rounded-sm border bg-muted px-1.5 font-mono text-[10px] font-medium text-black opacity-100 shadow-sm sm:flex dark:bg-black dark:text-white',
+          'pointer-events-none absolute top-[0.3rem] right-[0.3rem] hidden h-5 items-center gap-1 rounded-sm border bg-muted px-1.5 font-mono text-[10px] font-medium text-black opacity-100 shadow-sm select-none sm:flex dark:bg-black dark:text-white',
           appearance === 'glass' && 'bw-glass-shortcut',
           kbdClassName,
         )}
@@ -187,7 +187,7 @@ const QuickSearchList = React.forwardRef<
   <div
     ref={ref}
     className={cn(
-      'flex h-[480px] max-h-[calc(100dvh-112px)] w-full flex-col overflow-y-auto overflow-x-hidden',
+      'flex h-[480px] max-h-[calc(100dvh-112px)] w-full flex-col overflow-x-hidden overflow-y-auto',
       className,
     )}
     {...props}
@@ -227,9 +227,9 @@ const QuickSearchItem = React.forwardRef<
     <Comp
       ref={ref}
       className={cn(
-        'relative flex cursor-default select-none items-center p-3 text-sm outline-none',
+        'relative flex cursor-default items-center p-3 text-sm outline-none select-none',
         glass
-          ? 'rounded-xl transition-colors duration-150 hover:bg-foreground/8 hover:text-foreground focus-within:bg-foreground/8 focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring motion-reduce:transition-none'
+          ? 'rounded-xl transition-colors duration-150 focus-within:bg-foreground/8 hover:bg-foreground/8 hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-inset motion-reduce:transition-none'
           : 'rounded-sm hover:bg-accent hover:text-accent-foreground',
         className,
       )}

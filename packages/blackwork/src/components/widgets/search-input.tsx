@@ -20,7 +20,7 @@ export const SearchInput: React.FC<SearchInputProps> = ({
   const cls = cn('relative', className)
 
   const searchIconCls = cn(
-    'absolute left-2.5 top-2.5 size-5 text-muted-foreground',
+    'absolute top-2.5 left-2.5 size-5 text-muted-foreground',
     searchIconClassName,
   )
 

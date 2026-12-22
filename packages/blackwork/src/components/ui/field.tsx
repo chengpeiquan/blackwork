@@ -46,7 +46,7 @@ const FieldGroup = React.forwardRef<
     ref={ref}
     data-slot="field-group"
     className={cn(
-      '@container/field-group group/field-group flex w-full flex-col gap-4',
+      'group/field-group @container/field-group flex w-full flex-col gap-4',
       className,
     )}
     {...props}
@@ -61,7 +61,7 @@ const fieldVariants = cva('group/field flex w-full gap-2', {
       horizontal:
         'flex-row items-center has-[>[data-slot=field-content]]:items-start *:data-[slot=field-label]:flex-auto',
       responsive:
-        '@md/field-group:flex-row @md/field-group:items-center @md/field-group:*:w-auto @md/field-group:*:data-[slot=field-label]:flex-auto flex-col *:w-full [&>.sr-only]:w-auto',
+        'flex-col *:w-full @md/field-group:flex-row @md/field-group:items-center @md/field-group:*:w-auto @md/field-group:*:data-[slot=field-label]:flex-auto [&>.sr-only]:w-auto',
     },
   },
   defaultVariants: {
@@ -134,7 +134,7 @@ const FieldDescription = React.forwardRef<
     ref={ref}
     data-slot="field-description"
     className={cn(
-      'text-sm font-normal leading-normal text-muted-foreground [&>a]:underline [&>a]:underline-offset-4 hover:[&>a]:text-primary',
+      'text-sm/normal font-normal text-muted-foreground [&>a]:underline [&>a]:underline-offset-4 hover:[&>a]:text-primary',
       className,
     )}
     {...props}

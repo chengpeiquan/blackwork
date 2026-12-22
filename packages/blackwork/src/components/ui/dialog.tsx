@@ -45,7 +45,7 @@ const DialogOverlay = React.forwardRef<
     className={cn(
       // The portal stays mounted until the popup finishes. Preserve the transparent
       // exit frame so a shorter backdrop animation cannot flash opaque again.
-      'fixed inset-0 z-50 bg-black/80 fill-mode-both duration-200 data-open:animate-in data-closed:animate-out data-closed:fade-out-0 data-open:fade-in-0 motion-reduce:animate-none',
+      'fixed inset-0 z-50 bg-black/80 duration-200 fill-mode-both data-closed:animate-out data-closed:fade-out-0 data-open:animate-in data-open:fade-in-0 motion-reduce:animate-none',
       className,
     )}
     {...props}
@@ -79,7 +79,7 @@ const DialogContent = React.forwardRef<HTMLDivElement, DialogContentProps>(
         ref={ref}
         data-slot="dialog-content"
         className={cn(
-          '-translate-1/2 fixed left-1/2 top-1/2 z-50 grid w-full max-w-lg gap-4 border bg-background p-6 shadow-lg fill-mode-both duration-200 data-open:animate-in data-closed:animate-out data-closed:fade-out-0 data-open:fade-in-0 data-closed:zoom-out-95 data-open:zoom-in-95 motion-reduce:animate-none sm:rounded-lg',
+          'fixed top-1/2 left-1/2 z-50 grid w-full max-w-lg -translate-1/2 gap-4 border bg-background p-6 shadow-lg duration-200 fill-mode-both data-closed:animate-out data-closed:fade-out-0 data-closed:zoom-out-95 data-open:animate-in data-open:fade-in-0 data-open:zoom-in-95 motion-reduce:animate-none sm:rounded-lg',
           appearance === 'glass' && 'bw-glass-dialog',
           className,
         )}
@@ -104,7 +104,7 @@ const DialogContent = React.forwardRef<HTMLDivElement, DialogContentProps>(
               <X className="size-4" />
             </DialogPrimitive.Close>
           ) : (
-            <DialogPrimitive.Close className="data-open:bg-accent data-open:text-muted-foreground absolute right-4 top-4 rounded-sm opacity-70 ring-offset-background transition-opacity hover:opacity-100 focus:outline-none focus:ring-2 focus:ring-ring focus:ring-offset-2 disabled:pointer-events-none">
+            <DialogPrimitive.Close className="absolute top-4 right-4 rounded-sm opacity-70 ring-offset-background transition-opacity hover:opacity-100 focus:ring-2 focus:ring-ring focus:ring-offset-2 focus:outline-none disabled:pointer-events-none data-open:bg-accent data-open:text-muted-foreground">
               <X className="size-4" />
               <span className="sr-only">{closeLabel}</span>
             </DialogPrimitive.Close>
@@ -151,7 +151,7 @@ const DialogTitle = React.forwardRef<
     ref={ref}
     data-slot="dialog-title"
     className={cn(
-      'text-lg font-semibold leading-none tracking-tight',
+      'text-lg leading-none font-semibold tracking-tight',
       className,
     )}
     {...props}

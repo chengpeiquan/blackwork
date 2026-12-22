@@ -15,7 +15,7 @@ const InputGroup = React.forwardRef<
     role="group"
     data-slot="input-group"
     className={cn(
-      'group/input-group relative flex h-10 w-full min-w-0 items-center rounded-md border border-input bg-background shadow-sm has-[>textarea]:h-auto has-[>[data-slot=input-group-control]:focus-visible]:ring-2 has-[>[data-slot=input-group-control]:focus-visible]:ring-ring has-[>[data-slot=input-group-control]:focus-visible]:ring-offset-2 has-[>[data-slot=input-group-control]:focus-visible]:ring-offset-background',
+      'group/input-group relative flex h-10 w-full min-w-0 items-center rounded-md border border-input bg-background shadow-sm has-[>[data-slot=input-group-control]:focus-visible]:ring-2 has-[>[data-slot=input-group-control]:focus-visible]:ring-ring has-[>[data-slot=input-group-control]:focus-visible]:ring-offset-2 has-[>[data-slot=input-group-control]:focus-visible]:ring-offset-background has-[>textarea]:h-auto',
       className,
     )}
     {...props}
@@ -24,7 +24,7 @@ const InputGroup = React.forwardRef<
 InputGroup.displayName = 'InputGroup'
 
 const inputGroupAddonVariants = cva(
-  'flex h-full cursor-text select-none items-center justify-center gap-2 px-3 text-sm text-muted-foreground [&>svg]:size-4',
+  'flex h-full cursor-text items-center justify-center gap-2 px-3 text-sm text-muted-foreground select-none [&>svg]:size-4',
   {
     variants: {
       align: {

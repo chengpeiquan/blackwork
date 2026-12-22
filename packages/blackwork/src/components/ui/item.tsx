@@ -29,7 +29,7 @@ export const Item = ({
           {media}
         </div>
       )}
-      <div className="min-w-0 flex-1 break-words text-sm font-medium">
+      <div className="min-w-0 flex-1 text-sm font-medium wrap-break-word">
         {children}
         {description !== null && description !== undefined && (
           <div className="text-xs font-normal text-muted-foreground">
