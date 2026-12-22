@@ -20,19 +20,19 @@ export const themeScript = (storageKey, defaultTheme) => {
   const el = document.documentElement
   const systemThemes = ['light', 'dark']
 
-  function updateDOM(theme: string) {
+  const updateDOM = (theme: string) => {
     el.classList.remove('light', 'dark')
     el.classList.add(theme)
     setColorScheme(theme)
   }
 
-  function setColorScheme(theme: string) {
+  const setColorScheme = (theme: string) => {
     if (systemThemes.includes(theme)) {
       el.style.colorScheme = theme
     }
   }
 
-  function getSystemTheme() {
+  const getSystemTheme = () => {
     return window.matchMedia('(prefers-color-scheme: dark)').matches
       ? 'dark'
       : 'light'

@@ -40,13 +40,13 @@ export type UseMediaQueryOptions = {
  *
  * @see [Documentation](https://usehooks-ts.com/react-hook/use-media-query)
  */
-export function useMediaQuery(
+export const useMediaQuery = (
   query: string,
   {
     defaultValue = false,
     initializeWithValue = true,
   }: UseMediaQueryOptions = {},
-): boolean {
+): boolean => {
   const getMatches = (query: string): boolean => {
     if (isServer) {
       return defaultValue
@@ -62,7 +62,7 @@ export function useMediaQuery(
   })
 
   // Handles the change event of the media query.
-  function handleChange() {
+  const handleChange = () => {
     setMatches(getMatches(query))
   }
 
