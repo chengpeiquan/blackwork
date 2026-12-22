@@ -90,10 +90,21 @@ describe('default docs shell', () => {
     expect(html).toContain('data-docs-toc-mobile-trigger="true"')
     expect(html).toContain('aria-label="Open outline"')
     expect(html).toContain('>Sections<')
-    expect(html).toContain('lg:self-start')
-    expect(html).toContain('lg:sticky')
-    expect(html).toContain('lg:top-24')
-    expect(html).toContain('hidden w-full shrink-0 lg:block lg:w-72')
+    const sidebar = html.match(
+      /<aside data-docs-region="sidebar" class="([^"]+)"/u,
+    )
+    expect(sidebar?.[1].split(/\s+/u)).toEqual(
+      expect.arrayContaining([
+        'hidden',
+        'w-full',
+        'shrink-0',
+        'lg:block',
+        'lg:w-72',
+        'lg:self-start',
+        'lg:sticky',
+        'lg:top-24',
+      ]),
+    )
     expect(html).toContain('lg:max-h-[calc(100dvh-6rem)]')
     expect(html).toContain('lg:overflow-auto')
     expect(html).toContain('lg:pb-8')

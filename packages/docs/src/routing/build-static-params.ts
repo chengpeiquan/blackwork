@@ -17,9 +17,9 @@ const toRouteParams = (href: string): DocsRouteParams => {
 
 const getRouteParamKey = ({ slug }: DocsRouteParams) => slug?.join('/') ?? ''
 
-export function buildDocsStaticParams({
+export const buildDocsStaticParams = ({
   source,
-}: BuildDocsStaticParamsOptions): DocsRouteParams[] {
+}: BuildDocsStaticParamsOptions): DocsRouteParams[] => {
   const canonicalParams = source
     .getLocaleCodes()
     .flatMap((locale) => source.getEntries(locale))

@@ -28,9 +28,9 @@ export const getTocGuideOffset = (depth: number) =>
 export const getTocItemPadding = (depth: number) =>
   TOC_ITEM_BASE_PADDING + Math.max(depth - 2, 0) * TOC_ITEM_PADDING_STEP
 
-export function buildTocTrackGeometry(
+export const buildTocTrackGeometry = (
   items: DocsTocTrackMetric[],
-): DocsTocTrackGeometry {
+): DocsTocTrackGeometry => {
   const positions: DocsTocTrackPosition[] = []
   let height = 1
   let path = ''

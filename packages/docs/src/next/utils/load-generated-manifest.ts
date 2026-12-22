@@ -1,5 +1,5 @@
-import { createDocsSourceFromManifest } from '../source/create-docs-source-from-manifest'
-import type { DocsManifest, DocsSource } from '../source/types'
+import { createDocsSourceFromManifest } from '../../source/create-docs-source-from-manifest'
+import type { DocsManifest, DocsSource } from '../../source/types'
 
 const resolveManifestModule = async (): Promise<DocsManifest | null> => {
   try {

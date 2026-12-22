@@ -36,9 +36,9 @@ const normalizeContentSections = (
   ) as Record<string, NormalizedDocsContentSectionConfig>
 }
 
-function normalizeContentConfig(
+const normalizeContentConfig = (
   content: DocsContentConfig = {},
-): NormalizedDocsContentConfig {
+): NormalizedDocsContentConfig => {
   return {
     root: content.root ?? defaultDocsConfig.content.root,
     enableDefaultLocaleRedirect:
@@ -54,7 +54,7 @@ function normalizeContentConfig(
   }
 }
 
-export function defineConfig(config: DocsConfig = {}): NormalizedDocsConfig {
+export const defineConfig = (config: DocsConfig = {}): NormalizedDocsConfig => {
   return {
     site: {
       ...defaultDocsConfig.site,

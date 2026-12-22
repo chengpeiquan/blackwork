@@ -28,7 +28,7 @@ const isContentHeaderMetaSlot = (
 const isLinkComponent = (value: unknown): value is DocsThemeLinkComponent =>
   typeof value === 'function'
 
-export function resolveThemeSlots(value: unknown): DocsThemeSlots {
+export const resolveThemeSlots = (value: unknown): DocsThemeSlots => {
   if (!isRecord(value)) {
     return {}
   }

@@ -1,7 +1,7 @@
-import { defineConfig } from '../config/define-config'
-import { createDocsSource } from '../source/create-docs-source'
+import { defineConfig } from '../../config/define-config'
+import { createDocsSource } from '../../source/create-docs-source'
 import { loadGeneratedDocsSource } from './load-generated-manifest'
-import type { DocsConfig, NormalizedDocsConfig } from '../config/types'
+import type { DocsConfig, NormalizedDocsConfig } from '../../config/types'
 
 export interface CreateNextDocsContextOptions {
   config?: DocsConfig | NormalizedDocsConfig

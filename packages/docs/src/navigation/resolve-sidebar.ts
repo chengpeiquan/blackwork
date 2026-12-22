@@ -326,12 +326,12 @@ export const flattenResolvedSidebarItems = (
 ): DocsResolvedSidebarItem[] =>
   nodes.flatMap((node) => (node.type === 'group' ? node.items : node))
 
-export function resolveSidebar({
+export const resolveSidebar = ({
   config,
   currentHref,
   entries,
   sectionKey,
-}: ResolveSidebarOptions): DocsResolvedSidebarNode[] {
+}: ResolveSidebarOptions): DocsResolvedSidebarNode[] => {
   const normalizedConfig = defineConfig(config)
   const locale = getLocaleFromEntries(entries)
   const sectionConfig = sectionKey

@@ -1,13 +1,13 @@
-import { DefaultContentShell } from '../theme/components/content-shell'
-import { DefaultDocsShell } from '../theme/components/docs-shell'
-import { DefaultHomeShell } from '../theme/components/home-shell'
-import { getEntrySectionConfig } from '../theme/components/shell-shared'
+import { DefaultContentShell } from '../../theme/components/content-shell'
+import { DefaultDocsShell } from '../../theme/components/docs-shell'
+import { DefaultHomeShell } from '../../theme/components/home-shell'
+import { getEntrySectionConfig } from '../../theme/utils/shell-shared'
 import { loadDocContent } from './load-doc-content'
-import type { NormalizedDocsConfig } from '../config/types'
-import type { DocsRouteResolution } from '../routing/resolve-docs-route'
-import type { DocsSource } from '../source/types'
+import type { NormalizedDocsConfig } from '../../config/types'
+import type { DocsRouteResolution } from '../../routing/resolve-docs-route'
+import type { DocsSource } from '../../source/types'
 import type { ReactNode } from 'react'
-import { RedirectPage } from './redirect-page'
+import { RedirectPage } from '../components/redirect-page'
 
 export interface DocsPageAdapterHooks {
   onNotFound?: () => ReactNode | Promise<ReactNode>

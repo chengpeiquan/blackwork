@@ -1,6 +1,6 @@
 import { describe, expect, test } from 'vitest'
 import { defineConfig } from '../src/config/define-config'
-import { resolveDocumentLang } from '../src/next/resolve-document-lang'
+import { resolveDocumentLang } from '../src/next/utils/resolve-document-lang'
 
 const config = defineConfig({
   content: {

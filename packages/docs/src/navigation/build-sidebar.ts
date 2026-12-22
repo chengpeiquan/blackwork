@@ -19,12 +19,12 @@ export interface BuildSidebarOptions {
   sectionKey?: string
 }
 
-export function buildSidebar({
+export const buildSidebar = ({
   config,
   entries,
   currentHref,
   sectionKey,
-}: BuildSidebarOptions): DocsSidebarItem[] {
+}: BuildSidebarOptions): DocsSidebarItem[] => {
   return flattenResolvedSidebarItems(
     resolveSidebar({
       config,

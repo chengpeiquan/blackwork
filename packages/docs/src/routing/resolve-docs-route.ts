@@ -65,10 +65,10 @@ const toPageRoute = (
   }
 }
 
-export function resolveDocsRoute({
+export const resolveDocsRoute = ({
   source,
   params = {},
-}: ResolveDocsRouteOptions): DocsRouteResolution {
+}: ResolveDocsRouteOptions): DocsRouteResolution => {
   const defaultLocale = source.getDefaultLocale()
   const localeCodes = new Set(source.getLocaleCodes())
   const slugSegments = normalizeSlugSegments(params.slug)

@@ -7,7 +7,7 @@ import {
   EmptyTitle,
   LayoutMain,
 } from 'blackwork/rsc'
-import { DefaultDocsLink } from '../theme/components/link'
+import { DefaultDocsLink } from '../../theme/components/link'
 
 export const RedirectPage = ({ href }: { href: string }) => {
   return (

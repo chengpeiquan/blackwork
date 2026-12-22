@@ -1,11 +1,11 @@
 import { ThemeProvider, type ThemeProviderConfig } from 'blackwork'
 import { ThemeScript } from 'blackwork/rsc'
-import { defineConfig } from '../config/define-config'
-import { DocsScrollReset } from '../theme/components/docs-scroll-reset'
+import { defineConfig } from '../../config/define-config'
+import { DocsScrollReset } from '../../theme/components/docs-scroll-reset'
 import { DocsDocumentLangSync } from './document-lang-sync'
-import { resolveDocumentLang } from './resolve-document-lang'
-import type { DocsConfig, NormalizedDocsConfig } from '../config/types'
-import type { DocsRouteParams } from '../routing/resolve-docs-route'
+import { resolveDocumentLang } from '../utils/resolve-document-lang'
+import type { DocsConfig, NormalizedDocsConfig } from '../../config/types'
+import type { DocsRouteParams } from '../../routing/resolve-docs-route'
 import type { ReactNode } from 'react'
 
 export interface DocsRootLayoutProps {

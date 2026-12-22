@@ -1,7 +1,7 @@
 'use client'
 
 import { useEffect, useRef, useState, type ReactNode } from 'react'
-import { getDocsRailFadeState } from './docs-rail-scroll-state'
+import { getDocsRailFadeState } from '../utils/docs-rail-scroll-state'
 
 export interface DocsRailScrollProps {
   children: ReactNode
@@ -85,7 +85,7 @@ export const DocsRailScroll = ({ children }: DocsRailScrollProps) => {
       <div
         ref={viewportRef}
         data-docs-rail-viewport="true"
-        className="lg:max-h-[calc(100dvh-6rem)] lg:overflow-auto lg:pb-8 lg:pr-4 [scrollbar-width:none]"
+        className="scrollbar-none lg:max-h-[calc(100dvh-6rem)] lg:overflow-auto lg:pr-4 lg:pb-8"
       >
         {children}
       </div>

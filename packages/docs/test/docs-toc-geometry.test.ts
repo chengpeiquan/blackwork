@@ -3,7 +3,7 @@ import {
   buildTocTrackGeometry,
   getTocGuideOffset,
   getTocItemPadding,
-} from '../src/theme/components/docs-toc-geometry'
+} from '../src/theme/utils/docs-toc-geometry'
 
 describe('docs toc geometry', () => {
   test('uses deeper guide offsets and paddings for nested headings', () => {

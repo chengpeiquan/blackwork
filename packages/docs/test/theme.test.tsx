@@ -220,8 +220,16 @@ test('DefaultDocsShell renders the default header footer and docs scaffolding', 
   expect(html).toContain('aria-label="Scroll to top"')
   expect(html).toContain('aria-label="Open section navigation"')
   expect(html).toContain('>Sections<')
-  expect(html).toContain('hidden w-full shrink-0 lg:block lg:w-72')
-  expect(html).toContain('lg:w-72')
+  const sidebarClasses = sidebarMarkup.match(/class="([^"]+)"/u)?.[1]
+  expect(sidebarClasses?.split(/\s+/u)).toEqual(
+    expect.arrayContaining([
+      'hidden',
+      'w-full',
+      'shrink-0',
+      'lg:block',
+      'lg:w-72',
+    ]),
+  )
   expect(html).toContain('lg:gap-14')
   expect(html).toContain('xl:gap-20')
   expect(html).toContain('2xl:gap-24')
@@ -231,8 +239,16 @@ test('DefaultDocsShell renders the default header footer and docs scaffolding', 
   expect(html).toContain('Getting Started')
   expect(html).toContain('Rendered body')
   expect(sidebarMarkup).not.toContain('>Overview<')
-  expect(html).toContain(
-    'data-docs-region="article-body" class="prose prose-neutral max-w-none dark:prose-invert"',
+  const articleClasses = html.match(
+    /data-docs-region="article-body" class="([^"]+)"/u,
+  )?.[1]
+  expect(articleClasses?.split(/\s+/u)).toEqual(
+    expect.arrayContaining([
+      'prose',
+      'prose-neutral',
+      'max-w-none',
+      'dark:prose-invert',
+    ]),
   )
 })
 
@@ -466,8 +482,16 @@ test('DefaultDocsToc gives the scroll list a flex parent', async () => {
   )
 
   expect(html).toContain('relative flex min-h-0 flex-col')
-  expect(html).toContain(
-    'flex flex-col overflow-auto py-1 [scrollbar-width:none] max-h-[calc(100dvh-8rem)]',
+  const listClasses = html.match(/<ol\b[^>]*class="([^"]+)"/u)?.[1]
+  expect(listClasses?.split(/\s+/u)).toEqual(
+    expect.arrayContaining([
+      'flex',
+      'flex-col',
+      'overflow-auto',
+      'py-1',
+      'scrollbar-none',
+      'max-h-[calc(100dvh-8rem)]',
+    ]),
   )
 })
 
@@ -856,8 +880,7 @@ test('createHomeData localizes configured home actions for non-default locales',
 })
 
 test('theme chrome resolves configured labels for the current locale', async () => {
-  const { getThemeLabels } =
-    await import('../src/theme/components/shell-shared')
+  const { getThemeLabels } = await import('../src/theme/utils/shell-shared')
   const { config } = createThemeContext({
     theme: {
       labels: {

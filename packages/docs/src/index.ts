@@ -10,7 +10,7 @@ export { buildHeaderNavigation } from './navigation/build-header-nav'
 export { buildLocaleLinks } from './navigation/build-locale-links'
 export { buildPager } from './navigation/build-pager'
 export { buildSidebar } from './navigation/build-sidebar'
-export { DocsRootLayout } from './next/root-layout'
+export { DocsRootLayout } from './next/components/root-layout'
 export { buildDocsStaticParams } from './routing/build-static-params'
 export { resolveDocsRoute } from './routing/resolve-docs-route'
 export { createDocsSource } from './source/create-docs-source'
@@ -23,7 +23,7 @@ export type {
 } from './metadata/create-doc-metadata'
 export type { GenerateMetadataOptions } from './next/metadata'
 export type { DocsPageProps, GenerateStaticParamsOptions } from './next/page'
-export type { DocsRootLayoutProps } from './next/root-layout'
+export type { DocsRootLayoutProps } from './next/components/root-layout'
 export type { BuildHeaderNavOptions } from './navigation/build-header-nav'
 export type {
   BuildLocaleLinksOptions,

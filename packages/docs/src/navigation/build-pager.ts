@@ -38,11 +38,11 @@ const toPagerLink = (
   }
 }
 
-export function buildPager({
+export const buildPager = ({
   entries,
   currentHref,
   sidebar,
-}: BuildPagerOptions): DocsPager {
+}: BuildPagerOptions): DocsPager => {
   const pagerEntries = sidebar
     ? flattenResolvedSidebarItems(sidebar).filter((item) => !item.isExternal)
     : entries

@@ -38,11 +38,11 @@ const getLocaleDefinition = (
   return matchedEntry?.[1]
 }
 
-export function buildLocaleLinks({
+export const buildLocaleLinks = ({
   config,
   entry,
   source,
-}: BuildLocaleLinksOptions): DocsLocaleLink[] {
+}: BuildLocaleLinksOptions): DocsLocaleLink[] => {
   const normalizedConfig = defineConfig(config)
 
   return source.getLocaleCodes().flatMap((locale) => {

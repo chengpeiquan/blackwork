@@ -16,7 +16,7 @@ import type {
   DocsThemeLocaleLink,
   DocsThemeNavItem,
 } from '../types'
-import type { DocsThemeLabels } from './shell-shared'
+import type { DocsThemeLabels } from '../utils/shell-shared'
 import type { SocialLinkProps } from 'blackwork'
 
 export interface DefaultDocsHeaderProps {

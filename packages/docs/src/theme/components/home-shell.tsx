@@ -4,10 +4,13 @@ import { DocsScrollToTop } from './docs-scroll-to-top'
 import { DefaultDocsHeader } from './header'
 import { DefaultDocsLink } from './link'
 import type { NormalizedDocsConfig } from '../../config/types'
-import type { DocsThemeHomeBadgeImage } from '../types'
-import { getHomeShellData, type DefaultHomeShellProps } from './home-shell-data'
+import type { DocsThemeHomeBadgeImage, DocsThemeHomeData } from '../types'
+import {
+  getHomeShellData,
+  type DefaultHomeShellProps,
+} from '../utils/home-shell-data'
 
-export type { DefaultHomeShellProps } from './home-shell-data'
+export type { DefaultHomeShellProps } from '../utils/home-shell-data'
 
 const getSiteTitle = (config: NormalizedDocsConfig) =>
   config.site.title || 'Documentation'
@@ -28,12 +31,49 @@ const HomeBadgeImage: React.FC<{ badge: DocsThemeHomeBadgeImage }> = ({
   return (
     <a
       href={badge.href}
-      className="inline-flex rounded-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
+      className="inline-flex rounded-sm focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:outline-none"
       {...(external ? { target: '_blank', rel: 'noreferrer' } : {})}
     >
       {image}
     </a>
   )
+}
+
+const HomeBadge = ({ home }: { home: DocsThemeHomeData }) => {
+  return typeof home.badge === 'object' ? (
+    <div className="flex max-w-full items-center gap-2">
+      <HomeBadgeImage badge={home.badge} />
+      {home.eyebrow ? (
+        <>
+          <Separator
+            orientation="vertical"
+            aria-hidden="true"
+            className="h-4 bg-border"
+          />
+          <span className="truncate text-sm font-medium text-muted-foreground">
+            {home.eyebrow}
+          </span>
+        </>
+      ) : null}
+    </div>
+  ) : home.badge || home.eyebrow ? (
+    <Badge
+      variant="secondary"
+      className="max-w-full gap-2 px-4 py-2 text-sm font-medium"
+    >
+      {home.badge ? <span className="truncate">{home.badge}</span> : null}
+      {home.badge && home.eyebrow ? (
+        <Separator
+          orientation="vertical"
+          aria-hidden="true"
+          className="h-4 bg-border"
+        />
+      ) : null}
+      {home.eyebrow ? (
+        <span className="truncate text-muted-foreground">{home.eyebrow}</span>
+      ) : null}
+    </Badge>
+  ) : null
 }
 
 export const DefaultHomeShell: React.FC<DefaultHomeShellProps> = ({
@@ -101,50 +141,13 @@ export const DefaultHomeShell: React.FC<DefaultHomeShellProps> = ({
             ))}
           </div>
 
-          {typeof home.badge === 'object' ? (
-            <div className="flex max-w-full items-center gap-2">
-              <HomeBadgeImage badge={home.badge} />
-              {home.eyebrow ? (
-                <>
-                  <Separator
-                    orientation="vertical"
-                    aria-hidden="true"
-                    className="h-4 bg-border"
-                  />
-                  <span className="truncate text-sm font-medium text-muted-foreground">
-                    {home.eyebrow}
-                  </span>
-                </>
-              ) : null}
-            </div>
-          ) : home.badge || home.eyebrow ? (
-            <Badge
-              variant="secondary"
-              className="max-w-full gap-2 px-4 py-2 text-sm font-medium"
-            >
-              {home.badge ? (
-                <span className="truncate">{home.badge}</span>
-              ) : null}
-              {home.badge && home.eyebrow ? (
-                <Separator
-                  orientation="vertical"
-                  aria-hidden="true"
-                  className="h-4 bg-border"
-                />
-              ) : null}
-              {home.eyebrow ? (
-                <span className="truncate text-muted-foreground">
-                  {home.eyebrow}
-                </span>
-              ) : null}
-            </Badge>
-          ) : null}
+          <HomeBadge home={home} />
 
           <div className="flex flex-col items-center gap-6">
-            <h1 className="max-w-5xl text-balance text-5xl font-semibold leading-none text-foreground sm:text-6xl lg:text-7xl">
+            <h1 className="max-w-5xl text-5xl leading-none font-semibold text-balance text-foreground sm:text-6xl lg:text-7xl">
               {home.title}
             </h1>
-            <p className="max-w-3xl text-pretty text-lg leading-8 text-muted-foreground sm:text-xl">
+            <p className="max-w-3xl text-lg/8 text-pretty text-muted-foreground sm:text-xl">
               {home.description}
             </p>
           </div>
@@ -201,7 +204,7 @@ export const DefaultHomeShell: React.FC<DefaultHomeShellProps> = ({
                     <h2 className="text-lg font-medium text-foreground">
                       {item.title}
                     </h2>
-                    <p className="text-pretty text-sm text-muted-foreground">
+                    <p className="text-sm text-pretty text-muted-foreground">
                       {item.description}
                     </p>
                   </CardContent>

@@ -2,8 +2,8 @@
 
 import { usePathname } from 'next/navigation.js'
 import { useEffect } from 'react'
-import { resolveDocumentLang } from './resolve-document-lang'
-import type { NormalizedDocsContentConfig } from '../config/types'
+import { resolveDocumentLang } from '../utils/resolve-document-lang'
+import type { NormalizedDocsContentConfig } from '../../config/types'
 
 export interface DocsDocumentLangSyncProps {
   content: NormalizedDocsContentConfig

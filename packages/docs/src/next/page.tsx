@@ -3,11 +3,11 @@ import {
   resolveDocsRoute,
   type DocsRouteParams,
 } from '../routing/resolve-docs-route'
-import { createNextDocsContext } from './context'
+import { createNextDocsContext } from './utils/context'
 import {
   renderResolvedDocsRoute,
   type DocsPageAdapterHooks,
-} from './render-route'
+} from './utils/render-route'
 import type { DocsConfig, NormalizedDocsConfig } from '../config/types'
 import type { ReactNode } from 'react'
 

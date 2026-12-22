@@ -33,10 +33,10 @@ const mergeSections = (
   ) as Record<string, DocsContentSectionConfig>
 }
 
-export function defineDocsConfig(
+export const defineDocsConfig = (
   config: DocsConfig | NormalizedDocsConfig = {},
   options: DefineDocsConfigOptions = {},
-): NormalizedDocsConfig {
+): NormalizedDocsConfig => {
   const discoveredContent = loadDocsContentConfig(options)
   const mergedSections = mergeSections(
     discoveredContent?.sections,

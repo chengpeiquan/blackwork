@@ -1,7 +1,7 @@
 import { Button, buttonVariants } from 'blackwork/rsc'
 import { ArrowUpFromLine } from 'lucide-react'
 import React from 'react'
-import { getDocsFloatingActionStyle } from './floating-actions'
+import { getDocsFloatingActionStyle } from '../utils/floating-actions'
 
 export interface DocsScrollToTopProps {
   appearance?: 'default' | 'glass'

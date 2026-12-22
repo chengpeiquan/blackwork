@@ -1,8 +1,8 @@
 import { readFileSync } from 'node:fs'
 import { compile } from '@blackwork/machine/server'
-import { mergeDocsComponents } from '../mdx/merge-docs-components'
-import type { NormalizedDocsConfig } from '../config/types'
-import type { DocEntry } from '../source/types'
+import { mergeDocsComponents } from '../../mdx/merge-docs-components'
+import type { NormalizedDocsConfig } from '../../config/types'
+import type { DocEntry } from '../../source/types'
 
 const getCompileFormat = (entry: DocEntry) => {
   return entry.format === 'mdx' ? 'mdx' : 'markdown'

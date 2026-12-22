@@ -5,8 +5,11 @@ import { DefaultDocsToc, MobileDocsToc } from './docs-toc'
 import { DefaultDocsFooter } from './footer'
 import { DefaultDocsHeader } from './header'
 import { DefaultDocsLink } from './link'
-import { getFooterDescription, getSiteTitle } from './shell-shared'
-import { getEntryShellData, type EntryShellProps } from './entry-shell-data'
+import { getFooterDescription, getSiteTitle } from '../utils/shell-shared'
+import {
+  getEntryShellData,
+  type EntryShellProps,
+} from '../utils/entry-shell-data'
 import {
   DocsSidebarNav,
   MobileDocsSidebar,
@@ -88,7 +91,7 @@ export const DefaultDocsShell: React.FC<DefaultDocsShellProps> = ({
 
         <aside
           data-docs-region="sidebar"
-          className="hidden w-full shrink-0 lg:block lg:w-72 lg:self-start lg:sticky lg:top-24"
+          className="hidden w-full shrink-0 lg:sticky lg:top-24 lg:block lg:w-72 lg:self-start"
         >
           <DocsRailScroll>
             <DocsSidebarNav
@@ -115,7 +118,7 @@ export const DefaultDocsShell: React.FC<DefaultDocsShellProps> = ({
               data-docs-region="article-header"
               className="flex flex-col gap-3 border-b border-border/60 pb-6"
             >
-              <h1 className="text-balance text-3xl font-semibold tracking-tight text-foreground">
+              <h1 className="text-3xl font-semibold tracking-tight text-balance text-foreground">
                 {entry.title}
               </h1>
 
@@ -128,7 +131,7 @@ export const DefaultDocsShell: React.FC<DefaultDocsShellProps> = ({
 
             <article
               data-docs-region="article-body"
-              className="prose prose-neutral max-w-none dark:prose-invert"
+              className="prose max-w-none prose-neutral dark:prose-invert"
             >
               {children}
             </article>

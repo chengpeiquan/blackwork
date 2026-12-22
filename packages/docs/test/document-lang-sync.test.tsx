@@ -51,7 +51,7 @@ describe('DocsDocumentLangSync', () => {
     usePathname.mockReturnValue('/zh/guide/getting-started')
 
     const { DocsDocumentLangSync } =
-      await import('../src/next/document-lang-sync')
+      await import('../src/next/components/document-lang-sync')
     const root = createRoot(container)
 
     await act(async () => {

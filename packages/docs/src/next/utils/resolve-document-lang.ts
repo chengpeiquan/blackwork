@@ -2,7 +2,7 @@ import type {
   DocsLocaleDefinition,
   NormalizedDocsConfig,
   NormalizedDocsContentConfig,
-} from '../config/types'
+} from '../../config/types'
 
 export interface ResolveDocumentLangOptions {
   config: Pick<NormalizedDocsConfig, 'content'>

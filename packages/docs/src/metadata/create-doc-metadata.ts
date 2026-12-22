@@ -50,12 +50,12 @@ const toAbsoluteHref = (siteUrl: string | undefined, href: string) => {
 const toMetadataTitle = (pageTitle: string, siteTitle: string | undefined) =>
   siteTitle ? `${pageTitle} | ${siteTitle}` : pageTitle
 
-export function createDocMetadata({
+export const createDocMetadata = ({
   config,
   entry,
   pathname,
   source,
-}: CreateDocMetadataOptions): DocsMetadata {
+}: CreateDocMetadataOptions): DocsMetadata => {
   const normalizedConfig = defineConfig(config)
   const localeLinks = buildLocaleLinks({
     config: normalizedConfig,

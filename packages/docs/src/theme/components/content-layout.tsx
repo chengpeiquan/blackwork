@@ -54,7 +54,7 @@ export const DefaultContentLayout: React.FC<DefaultContentLayoutProps> = ({
 
             <article
               data-docs-region="article-body"
-              className="prose prose-neutral max-w-none dark:prose-invert"
+              className="prose max-w-none prose-neutral dark:prose-invert"
             >
               {children}
             </article>

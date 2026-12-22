@@ -243,11 +243,11 @@ const hasConfiguredContent = (home: HomeRecord) => {
   ].some((value) => value !== undefined)
 }
 
-export function createHomeData({
+export const createHomeData = ({
   config,
   locale,
   source,
-}: CreateHomeDataOptions): DocsThemeHomeData {
+}: CreateHomeDataOptions): DocsThemeHomeData => {
   const normalizedConfig = defineConfig(config)
   const auto = createAutoHomeData(normalizedConfig, locale, source)
 

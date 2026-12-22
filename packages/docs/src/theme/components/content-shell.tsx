@@ -5,8 +5,11 @@ import { DefaultDocsToc, MobileDocsToc } from './docs-toc'
 import { DefaultDocsFooter } from './footer'
 import { DefaultDocsHeader } from './header'
 import { DefaultDocsLink } from './link'
-import { getFooterDescription, getSiteTitle } from './shell-shared'
-import { getEntryShellData, type EntryShellProps } from './entry-shell-data'
+import { getFooterDescription, getSiteTitle } from '../utils/shell-shared'
+import {
+  getEntryShellData,
+  type EntryShellProps,
+} from '../utils/entry-shell-data'
 
 export type DefaultContentShellProps = EntryShellProps
 

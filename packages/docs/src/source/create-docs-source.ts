@@ -2,10 +2,10 @@ import { buildDocsSource } from './build-docs-source'
 import { collectDocsManifest } from './collect-docs-manifest'
 import type { CreateDocsSourceOptions, DocsSource } from './types'
 
-export function createDocsSource({
+export const createDocsSource = ({
   rootDir = '.',
   config,
-}: CreateDocsSourceOptions = {}): DocsSource {
+}: CreateDocsSourceOptions = {}): DocsSource => {
   return buildDocsSource(
     collectDocsManifest({
       rootDir,

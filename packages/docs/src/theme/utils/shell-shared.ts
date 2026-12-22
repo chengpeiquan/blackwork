@@ -1,4 +1,4 @@
-import type { DocsTocHeading } from './docs-toc'
+import type { DocsTocHeading } from '../components/docs-toc'
 import type {
   DocsConfig,
   DocsThemeLocalizedLabel,

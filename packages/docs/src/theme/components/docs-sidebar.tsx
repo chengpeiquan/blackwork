@@ -62,7 +62,7 @@ export const DocsSidebarNav: React.FC<DocsSidebarNavProps> = ({
     {nodes.map((node) =>
       node.type === 'group' ? (
         <div key={node.title} className="flex flex-col gap-1 pt-4 first:pt-0">
-          <p className="px-3 text-xs font-medium uppercase tracking-[0.08em] text-muted-foreground/80">
+          <p className="px-3 text-xs font-medium tracking-[0.08em] text-muted-foreground/80 uppercase">
             {node.title}
           </p>
 
@@ -142,11 +142,11 @@ export const MobileDocsSidebar: React.FC<MobileDocsSidebarProps> = ({
           side="left"
           className="flex h-dvh flex-col gap-0 p-0 sm:max-w-sm"
         >
-          <SheetHeader className="border-b border-border/60 px-6 pb-4 pt-[calc(env(safe-area-inset-top)+1.5rem)] text-left">
+          <SheetHeader className="border-b border-border/60 px-6 pt-[calc(env(safe-area-inset-top)+1.5rem)] pb-4 text-left">
             <SheetTitle>{sectionsLabel}</SheetTitle>
           </SheetHeader>
 
-          <div className="min-h-0 flex-1 overflow-auto px-6 pb-[calc(env(safe-area-inset-bottom)+1.5rem)] pt-4">
+          <div className="min-h-0 flex-1 overflow-auto px-6 pt-4 pb-[calc(env(safe-area-inset-bottom)+1.5rem)]">
             <DocsSidebarNav
               LinkComponent={LinkComponent}
               navigationLabel={navigationLabel}
