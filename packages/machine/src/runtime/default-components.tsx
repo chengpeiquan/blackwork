@@ -11,11 +11,11 @@ interface FigureProps extends React.PropsWithChildren {
 
 const Figure: React.FC<FigureProps> = ({ title, children }) => {
   return (
-    <figure className="3xl:max-w-screen-lg relative mx-auto block w-full max-w-screen-sm text-center md:max-w-screen-md">
+    <figure className="relative mx-auto block w-full max-w-screen-sm text-center md:max-w-3xl 2xl:max-w-5xl">
       {children}
 
       {title && (
-        <figcaption className="z-10 mt-4 text-sm italic text-gray-400 dark:text-gray-500">
+        <figcaption className="z-10 mt-4 text-sm text-gray-400 italic dark:text-gray-500">
           {title}
         </figcaption>
       )}

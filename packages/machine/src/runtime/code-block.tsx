@@ -124,7 +124,7 @@ export const CodeBlock: React.FC<React.PropsWithChildren<CodeBlockProps>> = ({
       <pre
         {...rest}
         className={cn(
-          'm-0 max-w-full border-0 bg-transparent p-4 text-[13px] leading-6',
+          'm-0 max-w-full border-0 bg-transparent p-4 text-[13px]/6',
           '[&_code]:block [&_code]:w-full [&_code]:min-w-0',
           shouldWrap
             ? 'overflow-x-hidden wrap-break-word whitespace-pre-wrap [&_code]:wrap-break-word [&_code]:whitespace-pre-wrap'
