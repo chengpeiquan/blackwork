@@ -1,7 +1,11 @@
 import preset from '@bassist/lint/oxlint' with { type: 'json' }
+import structure from '@bassist/lint/structure' with { type: 'json' }
+import tailwind from './tailwind.lint.mts'
 
 export default {
   ...preset,
+  ...tailwind.oxlint,
+  jsPlugins: [...structure.jsPlugins, ...tailwind.oxlint.jsPlugins],
   plugins: [
     ...preset.plugins,
     'react',
@@ -23,6 +27,8 @@ export default {
   ],
   rules: {
     ...preset.rules,
+    ...structure.rules,
+    ...tailwind.oxlint.rules,
     'import/no-unassigned-import': ['error', { allow: ['**/*.css'] }],
     'jsx-a11y/heading-has-content': 'off',
     'jsx-a11y/media-has-caption': 'off',
@@ -36,6 +42,7 @@ export default {
     'vitest/require-mock-type-parameters': 'off',
   },
   overrides: [
+    ...structure.overrides,
     {
       files: ['{packages,apps,docs}/**/*.{js,jsx,ts,tsx}'],
       rules: {
