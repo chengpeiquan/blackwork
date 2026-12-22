@@ -29,22 +29,40 @@ const isFrostedEngine = () =>
   !/Chrome|Chromium|Edg\//u.test(navigator.userAgent)
 const serverFrostedEngine = () => false
 
-/** Decorative material: place inside a positioned element with a border radius. */
-export const GlassMaterial: React.FC<GlassMaterialProps> = ({
-  material = 'regular',
-  refraction = 56,
-  blur = 4,
-  className,
-}) => {
-  const id = `bw-glass-${useId().replace(/:/gu, '')}`
-  const ref = useRef<HTMLSpanElement>(null)
-  const [map, setMap] = useState<LensMap | null>(null)
-  const frosted = useSyncExternalStore(
-    subscribeToEngine,
-    isFrostedEngine,
-    serverFrostedEngine,
-  )
+const createLensMap = (
+  width: number,
+  height: number,
+  radius: number,
+): LensMap | undefined => {
+  // Keep the real aspect ratio and CSS-pixel curvature on large headers/panels.
+  const resolution = Math.min(1, Math.sqrt(240000 / (width * height)))
+  const canvas = document.createElement('canvas')
+  canvas.width = Math.max(1, Math.round(width * resolution))
+  canvas.height = Math.max(1, Math.round(height * resolution))
+  const context = canvas.getContext('2d')
+  if (!context) return
+  const pixels = context.createImageData(canvas.width, canvas.height)
+  for (let y = 0; y < canvas.height; y++) {
+    for (let x = 0; x < canvas.width; x++) {
+      const [red, green] = lensPixel(
+        ((x + 0.5) / canvas.width) * width,
+        ((y + 0.5) / canvas.height) * height,
+        width,
+        height,
+        radius,
+      )
+      const i = (y * canvas.width + x) * 4
+      pixels.data[i] = red
+      pixels.data[i + 1] = green
+      pixels.data[i + 2] = 128
+      pixels.data[i + 3] = 255
+    }
+  }
+  context.putImageData(pixels, 0, 0)
+  return { url: canvas.toDataURL(), width, height }
+}
 
+const useGlassLight = (ref: React.RefObject<HTMLSpanElement | null>) => {
   useEffect(() => {
     const element = ref.current
     const owner = element?.parentElement
@@ -66,7 +84,25 @@ export const GlassMaterial: React.FC<GlassMaterialProps> = ({
       cancelAnimationFrame(frame)
       owner.removeEventListener('pointermove', onPointerMove)
     }
-  }, [])
+  }, [ref])
+}
+
+/** Decorative material: place inside a positioned element with a border radius. */
+export const GlassMaterial: React.FC<GlassMaterialProps> = ({
+  material = 'regular',
+  refraction = 56,
+  blur = 4,
+  className,
+}) => {
+  const id = `bw-glass-${useId().replace(/:/gu, '')}`
+  const ref = useRef<HTMLSpanElement>(null)
+  const [map, setMap] = useState<LensMap | null>(null)
+  const frosted = useSyncExternalStore(
+    subscribeToEngine,
+    isFrostedEngine,
+    serverFrostedEngine,
+  )
+  useGlassLight(ref)
 
   useEffect(() => {
     const element = ref.current
@@ -92,32 +128,8 @@ export const GlassMaterial: React.FC<GlassMaterialProps> = ({
         const sizeKey = `${width}:${height}:${radius}`
         if (sizeKey === previousSize) return
         previousSize = sizeKey
-        // Keep the real aspect ratio and CSS-pixel curvature on large headers/panels.
-        const resolution = Math.min(1, Math.sqrt(240000 / (width * height)))
-        const canvas = document.createElement('canvas')
-        canvas.width = Math.max(1, Math.round(width * resolution))
-        canvas.height = Math.max(1, Math.round(height * resolution))
-        const context = canvas.getContext('2d')
-        if (!context) return
-        const pixels = context.createImageData(canvas.width, canvas.height)
-        for (let y = 0; y < canvas.height; y++) {
-          for (let x = 0; x < canvas.width; x++) {
-            const [red, green] = lensPixel(
-              ((x + 0.5) / canvas.width) * width,
-              ((y + 0.5) / canvas.height) * height,
-              width,
-              height,
-              radius,
-            )
-            const i = (y * canvas.width + x) * 4
-            pixels.data[i] = red
-            pixels.data[i + 1] = green
-            pixels.data[i + 2] = 128
-            pixels.data[i + 3] = 255
-          }
-        }
-        context.putImageData(pixels, 0, 0)
-        setMap({ url: canvas.toDataURL(), width, height })
+        const nextMap = createLensMap(width, height, radius)
+        if (nextMap) setMap(nextMap)
       }, 90)
     })
     observer.observe(element)
