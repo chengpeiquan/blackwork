@@ -76,7 +76,7 @@ const ResultExcerpt: React.FC<{ excerpt?: string }> = ({ excerpt }) => {
 
   return (
     <p
-      className="line-clamp-2 text-pretty text-sm text-muted-foreground"
+      className="line-clamp-2 text-sm text-pretty text-muted-foreground"
       dangerouslySetInnerHTML={{ __html: excerpt }}
     />
   )

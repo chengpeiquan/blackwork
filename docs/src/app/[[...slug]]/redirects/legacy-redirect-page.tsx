@@ -10,7 +10,7 @@ export const LegacyRedirectPage = ({ href }: LegacyRedirectPageProps) => {
     <LayoutMain className="items-center justify-center py-20">
       <meta httpEquiv="refresh" content={`0;url=${href}`} />
       <div className="mx-auto flex max-w-xl flex-col items-center gap-4 text-center">
-        <h1 className="text-balance text-3xl font-semibold text-foreground">
+        <h1 className="text-3xl font-semibold text-balance text-foreground">
           Redirecting to the canonical URL
         </h1>
         <p className="text-pretty text-muted-foreground">

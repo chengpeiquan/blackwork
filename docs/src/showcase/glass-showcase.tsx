@@ -34,7 +34,7 @@ export const GlassShowcase = ({ locale = 'en' }: { locale?: string }) => {
         <svg
           viewBox="0 0 1000 440"
           preserveAspectRatio="xMidYMid slice"
-          className="h-full w-full text-foreground/20"
+          className="size-full text-foreground/20"
         >
           <defs>
             <linearGradient id={`${inputId}-ink`} x1="0" y1="0" x2="1" y2="1">
@@ -106,7 +106,7 @@ export const GlassShowcase = ({ locale = 'en' }: { locale?: string }) => {
                 href={`${prefix}/components/${slug}`}
                 data-fluid-glass-item
                 aria-current={index === 0 ? 'page' : undefined}
-                className="rounded-xl px-4 py-2 text-sm font-medium focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                className="rounded-xl px-4 py-2 text-sm font-medium focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none"
               >
                 {label}
               </a>

@@ -89,7 +89,7 @@ export const Example = ({
           {children}
         </div>
       ) : (
-        <div className="p-0 [&_[data-docs-region]]:my-0 [&_.not-prose]:my-0 [&_.rounded-xl]:rounded-none [&_.border]:border-0 [&_.shadow-sm]:shadow-none">
+        <div className="p-0 **:data-docs-region:my-0 [&_.border]:border-0 [&_.not-prose]:my-0 [&_.rounded-xl]:rounded-none [&_.shadow-sm]:shadow-none">
           <CodeBlock language="tsx" rawCode={code}>
             <code className="language-tsx">{code}</code>
           </CodeBlock>

@@ -40,7 +40,7 @@ export const PropsTable = ({
         ) : null}
       </div>
       <div className="overflow-x-auto">
-        <table className="w-full min-w-[36rem] text-left text-sm">
+        <table className="w-full min-w-xl text-left text-sm">
           <thead className="border-b border-border bg-muted/40 text-muted-foreground">
             <tr>
               <th className="px-4 py-3 font-medium">
@@ -64,7 +64,7 @@ export const PropsTable = ({
                 className="border-b border-border last:border-b-0"
               >
                 <td className="px-4 py-3 align-top">
-                  <code className="rounded bg-muted px-1.5 py-0.5 text-[13px]">
+                  <code className="rounded-sm bg-muted px-1.5 py-0.5 text-[13px]">
                     {row.name}
                   </code>
                   {row.required ? (
@@ -74,7 +74,7 @@ export const PropsTable = ({
                   ) : null}
                 </td>
                 <td className="px-4 py-3 align-top text-muted-foreground">
-                  <code className="whitespace-pre-wrap break-words text-[13px]">
+                  <code className="text-[13px] wrap-break-word whitespace-pre-wrap">
                     {row.type}
                   </code>
                 </td>

@@ -11,10 +11,10 @@ export const Callout = ({
 }: CalloutProps) => {
   return (
     <Alert className="not-prose my-6 border-border/80 bg-muted/30">
-      <AlertTitle className="text-balance text-sm uppercase tracking-[0.08em]">
+      <AlertTitle className="text-sm tracking-[0.08em] text-balance uppercase">
         {title}
       </AlertTitle>
-      <AlertDescription className="text-pretty text-sm text-muted-foreground">
+      <AlertDescription className="text-sm text-pretty text-muted-foreground">
         {children}
       </AlertDescription>
     </Alert>
