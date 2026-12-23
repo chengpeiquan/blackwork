@@ -12,7 +12,7 @@ export const dynamicParams = false
 const isStaticExport = process.env.NEXT_OUTPUT === 'export'
 const rootDir = '.'
 
-export async function generateStaticParams() {
+export const generateStaticParams = async () => {
   const params = await generateDocsStaticParams({
     config: docsConfig,
     rootDir,
@@ -23,11 +23,11 @@ export async function generateStaticParams() {
   }))
 }
 
-export async function generateMetadata({
+export const generateMetadata = async ({
   params,
 }: {
   params: Promise<{ slug?: string[] }>
-}): Promise<import('next').Metadata> {
+}): Promise<import('next').Metadata> => {
   return generateDocsMetadata({
     config: docsConfig,
     params,
@@ -35,11 +35,11 @@ export async function generateMetadata({
   })
 }
 
-export default function DocsRoutePage({
+const DocsRoutePage = ({
   params,
 }: {
   params: Promise<{ slug?: string[] }>
-}) {
+}) => {
   return DocsPage({
     config: docsConfig,
     onNotFound: () => notFound(),
@@ -49,3 +49,5 @@ export default function DocsRoutePage({
     rootDir,
   })
 }
+
+export default DocsRoutePage

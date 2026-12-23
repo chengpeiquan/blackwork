@@ -15,7 +15,7 @@
           "@bassist/utils": "^0.17.0"
         },
         "devDependencies": {
-          "@bassist/lint": "^0.1.0",
+          "@bassist/lint": "^0.2.0",
           "@vitejs/plugin-react": null,
           "vitest": null
         },
