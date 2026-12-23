@@ -6,8 +6,7 @@ order: 2
 
 # Content Structure
 
-This starter keeps the content tree explicit so users can understand how files
-turn into routes.
+Files under `src/contents/` map directly to site routes.
 
 ## Recommended structure
 

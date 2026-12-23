@@ -21,13 +21,13 @@ pnpm install
 pnpm dev
 ```
 
-## 先理解配置分工
+## 配置文件
 
 - `content.config.ts` 负责内容根目录、locale、sections 和 sidebar。
 - `docs.config.ts` 负责站点文案和 MDX 组件映射。
 - `src/contents/**` 负责实际的 Markdown / MDX 内容。
 
-## 理解目录模型
+## 目录结构
 
 ```text
 src/contents/
@@ -46,7 +46,7 @@ locale 后面的第一级目录就是 section key，也就是说：
 - `src/contents/en/reference/configuration.mdx` 会生成
   `/reference/configuration`
 
-## 验证路由与布局
+## 路由示例
 
 可以直接打开下面几组路由对比效果：
 

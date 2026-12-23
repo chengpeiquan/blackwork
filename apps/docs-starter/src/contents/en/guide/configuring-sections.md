@@ -54,15 +54,13 @@ export const docsContentConfig = {
 
 ## How the sidebar works
 
-When you provide `sidebar`, that tree becomes the source of truth for:
+When `sidebar` is set, it controls:
 
 - the left docs navigation
 - the pager order
-- the grouped learning path
+- sidebar groups
 
-Internal `href` values must point to real pages in the same locale. This is why
-the starter keeps the example links inside the repo instead of using placeholder
-URLs.
+Internal `href` values must point to existing pages in the same locale.
 
 ## Add your own section
 
@@ -70,5 +68,5 @@ URLs.
    `src/contents/en/tutorials`.
 2. Add a matching entry in `content.config.ts`.
 3. Choose `layout: 'docs'` or `layout: 'content'`.
-4. Add a manual sidebar only when you want a curated order instead of automatic
+4. Add a manual sidebar when you want a fixed order instead of automatic
    navigation.

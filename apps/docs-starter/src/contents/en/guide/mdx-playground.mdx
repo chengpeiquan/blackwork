@@ -6,16 +6,14 @@ order: 4
 
 # MDX Playground
 
-<Callout title="Thin integration">
-  The app stays intentionally thin. This page lives under `guide/**`, so it
-  still uses the docs layout and manual sidebar even though it is authored as
-  MDX.
+<Callout title="Docs layout">
+  This page lives under `guide/**`, so it uses the docs layout and manual
+  sidebar even though it is written in MDX.
 </Callout>
 
 ## Components
 
-You can mix regular prose with MDX components without introducing a second
-runtime layer in the app.
+You can mix regular Markdown with React components on the same page.
 
 ## Scroll fade
 
@@ -40,8 +38,7 @@ export const docsComponents = mergeComponents(
 )
 ```
 
-## Why this page matters
+## Markdown vs. MDX
 
-Use `.mdx` when a page needs richer examples, but keep ordinary prose in `.md`
-files when plain Markdown is enough. The starter includes both so users can
-copy the simpler option first and only reach for MDX when needed.
+Use `.md` for plain text pages, and `.mdx` when a page needs interactive
+components or custom layouts.

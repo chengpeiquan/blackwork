@@ -21,13 +21,13 @@ pnpm install
 pnpm dev
 ```
 
-## Know the config split
+## Configuration files
 
 - `content.config.ts` controls content root, locales, sections, and sidebars.
 - `docs.config.ts` controls site copy and MDX component wiring.
 - `src/contents/**` stores the actual Markdown and MDX pages.
 
-## Understand the directory model
+## Directory structure
 
 ```text
 src/contents/
@@ -45,7 +45,7 @@ The first directory after the locale becomes the section key. That means:
 - `src/contents/en/reference/configuration.mdx` becomes
   `/reference/configuration`
 
-## Validate the route model
+## Routes
 
 Open these routes and compare what you see:
 

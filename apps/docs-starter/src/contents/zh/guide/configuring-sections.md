@@ -51,14 +51,13 @@ export const docsContentConfig = {
 
 ## sidebar 会影响什么
 
-当你手动提供 `sidebar` 时，这棵树会成为下面这些能力的来源：
+配置 `sidebar` 后，它会控制：
 
 - 左侧导航
 - 上一页 / 下一页顺序
-- 分组后的学习路径
+- 分组结构
 
-内部 `href` 必须指向真实存在的页面，所以 starter 里的示例链接全部指向仓库内
-已有内容，而不是占位 URL。
+内部 `href` 必须指向当前语言下真实存在的页面。
 
 ## 如何新增自己的 section
 
