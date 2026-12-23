@@ -6,14 +6,12 @@ order: 4
 
 # Theme
 
-Set up the theme in the root layout so every page reads the same preference before rendering. `ThemeToggle` only changes that shared state; it does not replace `ThemeProvider` or `ThemeScript`.
+Wrap the app in `ThemeProvider` at the root layout to manage theme state, and place `ThemeScript` in `head` to apply the theme before content renders. `ThemeToggle` switches the active theme and is usually placed in the header.
 
 ## When to use
 
 - Apps that need to remember the preferred light or dark theme
 - A header action that switches the current theme
-
-Wrap the page content with `ThemeProvider` in the root layout to manage theme state. Place `ThemeScript` in `head` to apply the theme before the content appears. Add `ThemeToggle` to switch themes, usually in the header.
 
 ## Usage
 

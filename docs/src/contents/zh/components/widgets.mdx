@@ -6,11 +6,9 @@ order: 3
 
 # 小工具
 
-按职责组合小工具：语言和主题控件放在页头，搜索组件负责输入查询，`ScrollToTop` 放在长内容页。路由跳转和搜索索引逻辑仍由应用接入。
+语言切换、搜索入口、社交链接和回到顶部是内容站常用的功能。Blackwork 将这些功能拆成独立组件，路由跳转和搜索索引逻辑由应用自行接入。
 
-语言切换、搜索入口、社交链接和回到顶部是内容站常用的功能。Blackwork 将这些功能做成独立组件，可以按页面需要组合。
-
-例如，`LanguageToggle` 和 `SocialLinks` 可以放进 [LayoutHeader](/zh/components/layouts)，`ScrollToTop` 则放在页面中供长文阅读时使用。
+例如，`LanguageToggle` 和 `SocialLinks` 可以放进 [LayoutHeader](/zh/components/layouts)，`ScrollToTop` 放在长文页面中。
 
 ## 适用场景
 

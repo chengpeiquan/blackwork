@@ -39,7 +39,7 @@ export const PageFeedback = ({ pending }: { pending: boolean }) => (
 | `label`     | `string`  | `"Loading"` | 无障碍名称，由应用提供对应语言。                |
 | `className` | `string`  | —           | 调整位置、层级或高度。                          |
 
-活动状态使用不确定进度的 `progressbar` 语义，不通过 `aria-valuenow` 宣称虚构的百分比。应用可按需在受影响的内容区域设置 `aria-busy`，或提供本地化状态播报。
+活动状态使用不确定进度的 `progressbar` 语义，不设置虚构的 `aria-valuenow`。应用可按需在受影响的内容区域设置 `aria-busy`，或提供本地化状态播报。
 
 ## 接入路由
 

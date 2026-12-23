@@ -16,13 +16,9 @@ Start with the glass appearance on an existing control. For a group of navigatio
 | `GlassMaterial` | An existing container that already owns its layout. Add the material behind content positioned in the same container. |
 | `FluidGlass`    | A group of links or controls that shares one moving highlight across its marked items.                                |
 
-Choose `GlassSurface` for the common custom-panel case. Use `GlassMaterial` when replacing the container would disturb an existing layout, and use `FluidGlass` for interaction between several items rather than for a single surface.
+Choose `GlassSurface` for custom panels, `GlassMaterial` when replacing the container would disturb an existing layout, and `FluidGlass` when several items share a moving highlight.
 
-<Callout title="Version availability">
-  This page previews new APIs on main. They are not included in blackwork 0.12.2
-  on npm. A local build and package link can be used for evaluation; check that
-  the installed release includes these APIs before adopting them.
-</Callout>
+<Callout title="Version">Available since `blackwork@0.13.0`.</Callout>
 
 <GlassPlayground />
 

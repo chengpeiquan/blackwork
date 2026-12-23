@@ -6,14 +6,12 @@ order: 4
 
 # 主题
 
-在根布局统一配置主题，让每个页面在渲染前读取同一份偏好。`ThemeToggle` 只负责修改共享状态，不能代替 `ThemeProvider` 或 `ThemeScript`。
+在根布局中用 `ThemeProvider` 管理主题状态，并将 `ThemeScript` 放在 `head` 中，让页面在显示内容前应用主题。`ThemeToggle` 用于切换主题，通常放在页头，需要配合 `ThemeProvider` 使用。
 
 ## 适用场景
 
 - 需要保存浅色或深色主题偏好的应用
 - 页头上的主题切换
-
-在根布局中用 `ThemeProvider` 包裹页面内容，管理主题状态；将 `ThemeScript` 放进 `head`，在内容显示前应用主题。`ThemeToggle` 用于切换主题，通常放在页头。
 
 ## 用法
 

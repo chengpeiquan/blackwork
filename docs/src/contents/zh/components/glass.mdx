@@ -14,17 +14,17 @@ order: 4.5
 | `GlassMaterial` | 保留已有容器和布局，只在容器内部加入位于内容后方的玻璃材质层。           |
 | `FluidGlass`    | 为一组链接或控件提供共用的移动高光，在各个标记项之间跟随指针或键盘焦点。 |
 
-自定义面板通常从 `GlassSurface` 开始；替换容器会破坏现有布局时使用 `GlassMaterial`；需要多个项目共用移动高光时使用 `FluidGlass`，而不是把它当作单一容器材质。
+自定义面板通常从 `GlassSurface` 开始；替换容器会破坏现有布局时使用 `GlassMaterial`；需要多个项目共用移动高光时使用 `FluidGlass`。
 
 <Callout title="版本">自 `blackwork@0.13.0` 起提供。</Callout>
 
 ## 基本用法
 
-完成 [安装与样式接入](/guide/getting-started) 后，为 `Button` 设置 `variant="glass"`，为 `Input` 设置 `appearance="glass"`。主要操作可使用 `variant="glass-primary"`。
+完成 [安装与样式接入](/zh/guide/getting-started) 后，为 `Button` 设置 `variant="glass"`，为 `Input` 设置 `appearance="glass"`。主要操作可使用 `variant="glass-primary"`。
 
 <GlassControlsExample />
 
-链接用法见 [Button 的 asChild 示例](/components/button)。
+链接用法见 [Button 的 asChild 示例](/zh/components/button)。
 
 ## 常见用法
 
