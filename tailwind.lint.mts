@@ -10,7 +10,8 @@ const classes = new Set(
 )
 
 export default tailwindcss({
-  entryPoint: './docs/src/app/globals.css',
+  // Source stylesheets keep lint working before package builds emit dist CSS.
+  entryPoint: './docs/tailwind.lint.css',
   whitelist: [
     'dark',
     'not-prose',

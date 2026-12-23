@@ -1,0 +1,5 @@
+@import 'tailwindcss';
+@import '../packages/blackwork/src/styles/tailwind.css';
+@import '../packages/machine/src/styles/tailwind.css';
+@plugin '@tailwindcss/typography';
+@custom-variant dark (&:where(.dark, .dark *));
