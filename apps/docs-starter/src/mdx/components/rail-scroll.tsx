@@ -88,7 +88,7 @@ export const DocsRailScroll = ({
       <div
         data-docs-region="docs-rail-fade-top"
         className={cn(
-          'pointer-events-none absolute inset-x-0 top-0 z-10 h-8 bg-gradient-to-b from-background via-background/85 to-transparent transition-opacity',
+          'pointer-events-none absolute inset-x-0 top-0 z-10 h-8 bg-linear-to-b from-background via-background/85 to-transparent transition-opacity',
           fadeState.showTop ? 'opacity-100' : 'opacity-0',
           topFadeClassName,
         )}
@@ -101,7 +101,7 @@ export const DocsRailScroll = ({
       <div
         data-docs-region="docs-rail-fade-bottom"
         className={cn(
-          'pointer-events-none absolute inset-x-0 bottom-0 z-10 h-12 bg-gradient-to-t from-background via-background/90 to-transparent transition-opacity',
+          'pointer-events-none absolute inset-x-0 bottom-0 z-10 h-12 bg-linear-to-t from-background via-background/90 to-transparent transition-opacity',
           fadeState.showBottom ? 'opacity-100' : 'opacity-0',
           bottomFadeClassName,
         )}

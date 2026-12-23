@@ -134,7 +134,7 @@ export const DocsHeaderSearchAction: React.FC<DocsThemeHeaderActionsProps> = ({
               value={query}
               onChange={(event) => setQuery(event.currentTarget.value)}
             />
-            <kbd className="hidden rounded border border-border/70 bg-muted px-1.5 py-0.5 text-[10px] text-muted-foreground md:inline-flex">
+            <kbd className="hidden rounded-sm border border-border/70 bg-muted px-1.5 py-0.5 text-[10px] text-muted-foreground md:inline-flex">
               ESC
             </kbd>
           </div>

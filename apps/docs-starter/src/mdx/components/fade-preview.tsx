@@ -80,10 +80,10 @@ export const DocsFadePreview = () => {
           >
             <div
               data-docs-region="docs-rail-fade-top"
-              className="pointer-events-none absolute inset-x-0 top-0 z-10 h-8 bg-gradient-to-b from-background via-background/85 to-transparent"
+              className="pointer-events-none absolute inset-x-0 top-0 z-10 h-8 bg-linear-to-b from-background via-background/85 to-transparent"
             />
 
-            <div className="h-full overflow-hidden px-4 py-4">
+            <div className="h-full overflow-hidden p-4">
               <nav
                 className="flex flex-col gap-8"
                 aria-label="Preview navigation"
@@ -120,7 +120,7 @@ export const DocsFadePreview = () => {
 
             <div
               data-docs-region="docs-rail-fade-bottom"
-              className="pointer-events-none absolute inset-x-0 bottom-0 z-10 h-12 bg-gradient-to-t from-background via-background/90 to-transparent"
+              className="pointer-events-none absolute inset-x-0 bottom-0 z-10 h-12 bg-linear-to-t from-background via-background/90 to-transparent"
             />
           </div>
         </Card>
