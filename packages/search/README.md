@@ -14,7 +14,7 @@
 
 `@blackwork/search` provides the Pagefind integration used by Blackwork projects.
 
-It has two entry surfaces:
+It has two entry points:
 
 - `@blackwork/search` for server-side indexing utilities.
 - `@blackwork/search/browser` for browser-side search clients.

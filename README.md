@@ -1,13 +1,13 @@
 # blackwork workspace
 
-This repository is now a pnpm workspace for the Blackwork ecosystem.
+A pnpm workspace for Blackwork UI and its companion packages.
 
 ## Packages
 
 - `blackwork`
   Blackwork Tattoo style React UI layout for blogs, documentation sites, and other content-driven websites.
 - `@blackwork/machine`
-  A tattoo-machine-inspired Markdown and MDX engine for the Blackwork React UI ecosystem.
+  A tattoo-machine-inspired Markdown and MDX engine for Blackwork.
 - `@blackwork/docs`
   A Next.js-first docs framework built on top of `blackwork` and `@blackwork/machine`.
 
@@ -15,7 +15,7 @@ This repository is now a pnpm workspace for the Blackwork ecosystem.
 
 - `blackwork` provides the UI primitives, shared styles, and Tailwind theme.
 - `@blackwork/machine` handles Markdown and MDX compilation plus renderer merging.
-- `@blackwork/docs` adds the docs product layer: content discovery, locale-aware routing, metadata, navigation, theme shells, and the Next.js entry surface.
+- `@blackwork/docs` handles content discovery, locale routing, metadata, navigation, theme layouts, and Next.js integration.
 
 If you are building a documentation site, start with `@blackwork/docs`.
 Use `@blackwork/machine` directly only when you want Markdown or MDX rendering without the docs-site runtime.
@@ -34,12 +34,11 @@ pnpm docs:preview
 
 ## Starter
 
-`apps/docs-starter` is the reference template for the current `@blackwork/docs` package.
+`apps/docs-starter` is the starter template for `@blackwork/docs`.
 
-The starter is also available through Create Preset. Blackwork only maintains
-the declarative rules in `presets/docs-starter.json`; Create Preset owns the
-interactive flow, repository checkout, file operations, and dependency version
-resolution.
+The starter is also available through Create Preset. Blackwork maintains the
+preset rules in `presets/docs-starter.json`; Create Preset handles scaffolding
+and dependency versions.
 
 Create a standalone documentation site with the published CLI (Node.js, Git,
 and pnpm are required):
@@ -76,4 +75,4 @@ pnpm build
 pnpm build machine
 ```
 
-The original `blackwork` package source now lives in `packages/blackwork`.
+The `blackwork` package source lives in `packages/blackwork`.

@@ -12,7 +12,7 @@
   </a>
 </p>
 
-`@blackwork/machine` is a tattoo-machine-inspired Markdown and MDX engine designed specifically for the Blackwork React UI ecosystem. It is built to power Blackwork-based blogs and documentation sites, rather than to serve as a fully generic content framework.
+`@blackwork/machine` is a tattoo-machine-inspired Markdown and MDX engine for Blackwork-based blogs and documentation sites.
 
 ## Usage
 
@@ -46,9 +46,9 @@ await Markdown({
 
 ## Next Adapter
 
-For Next.js projects, `@blackwork/machine/next-adapter` provides a small helper
-layer for injecting `next/image`, navigation links, and a project-specific
-`CodeBlock` wrapper without hard-binding the core package to Next.js.
+For Next.js projects, `@blackwork/machine/next-adapter` provides helpers to wire
+up `next/image`, navigation links, and a custom `CodeBlock` without tying the
+core package to Next.js.
 
 ```tsx
 import { createNextComponents } from '@blackwork/machine/next-adapter'

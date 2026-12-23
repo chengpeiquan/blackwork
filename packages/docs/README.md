@@ -12,13 +12,11 @@
   </a>
 </p>
 
-`@blackwork/docs` is a Next.js-first documentation framework for the Blackwork ecosystem.
+`@blackwork/docs` is a Next.js documentation framework built on top of `blackwork` and `@blackwork/machine`.
 
-It sits one layer above `blackwork` and `@blackwork/machine`:
-
-- `blackwork` provides the UI base and Tailwind theme.
-- `@blackwork/machine` provides Markdown and MDX compilation.
-- `@blackwork/docs` provides the docs-site runtime: content discovery, locale-aware routing, metadata, navigation, theme shells, and the public Next.js entry surface.
+- `blackwork` provides the UI components and Tailwind theme.
+- `@blackwork/machine` handles Markdown and MDX compilation.
+- `@blackwork/docs` handles content discovery, locale routing, metadata, navigation, theme layouts, and Next.js integration.
 
 ## Install
 
@@ -48,7 +46,7 @@ my-docs/
         callout.tsx
 ```
 
-The required app-facing files are intentionally thin:
+Required files in your app:
 
 - `next.config.ts` wraps the app with `withBlackworkDocs()`.
 - `content.config.ts` defines pure content settings such as content root,
@@ -165,7 +163,7 @@ export const docsContentConfig = {
 }
 ```
 
-Rules for the first manual-sidebar slice:
+Manual sidebar rules:
 
 - `sidebar` accepts `'auto'`, `false`, or an array of `group` / `item` nodes.
 - Manual sidebars fully replace automatic sidebar generation for that section.
@@ -178,8 +176,8 @@ Rules for the first manual-sidebar slice:
 - External items stay visible in the sidebar, but the pager skips them.
 - Pager order follows the manual tree depth-first across groups.
 
-Manual internal links validate eagerly against the docs source for the current
-locale. A missing page throws an actionable error like:
+Internal links are checked against the docs for the current locale. A missing
+page throws an error:
 
 ```txt
 [blackwork-docs] Invalid sidebar item in section "guide": href "/guide/design" does not match any document entry in locale "en". Add the page or remove the sidebar item.
@@ -278,8 +276,7 @@ export default withBlackworkDocs()(nextConfig)
 ```
 
 The wrapper generates a docs manifest under `.blackwork/docs` and keeps it in
-sync during development so Markdown and MDX changes participate in the Next
-module graph instead of relying on client polling.
+sync during development so Markdown and MDX updates trigger Next.js reloads.
 
 `withBlackworkDocs()` auto-discovers the root-level `content.config.ts` file.
 Keep that file pure data only. Runtime-only configuration such as MDX component
@@ -380,4 +377,4 @@ Use `@blackwork/docs` when you need a full docs-site runtime:
 - locale-aware route resolution
 - static params and metadata generation
 - sidebar, pager, locale links, and default shells
-- thin Next.js integration surface from the root package entry
+- Next.js layout and route helpers from the root package entry

@@ -1,8 +1,8 @@
 # Docs Starter
 
-`apps/docs-starter` is the reference template for `@blackwork/docs`.
+`apps/docs-starter` is the starter template for `@blackwork/docs`.
 
-It shows the intended split between:
+Structure:
 
 - `content.config.ts` for content root and locale configuration
 - `docs.config.ts` for site copy and MDX component wiring
@@ -75,10 +75,7 @@ Edit `docs.config.ts` to control:
 - MDX component overrides
 
 `next.config.ts` auto-discovers `content.config.ts` through
-`withBlackworkDocs()`, so the starter no longer needs any manual content-config
-imports.
-
-Content stays in `src/contents/**`; app code should stay thin.
+`withBlackworkDocs()`, so no manual content-config imports are needed.
 
 If a project later needs blog-style pages alongside docs-style pages, add
 section rules in `content.config.ts`:
@@ -101,8 +98,7 @@ export const docsContentConfig = {
 `guide/**` will keep the docs sidebar, while `article/**` will render the
 content layout without it.
 
-If a docs section needs curated learning paths or external resources, replace
-the automatic sidebar with a manual tree:
+To customize the sidebar order or add external links, pass a manual tree:
 
 ```ts
 export const docsContentConfig = {
@@ -156,10 +152,10 @@ export const docsContentConfig = {
 }
 ```
 
-The configured tree becomes the source of truth for that section's left
-sidebar, docs header/footer navigation, and pager order. External links stay in
-the sidebar but are skipped by the pager. Missing internal pages fail fast with
-an error that names the section, locale, and bad `href`.
+This tree controls the section's left sidebar, header/footer navigation, and
+pager order. External links appear in the sidebar and are skipped by the pager.
+Missing internal pages throw an error with the section, locale, and invalid
+`href`.
 
 ## Tailwind
 
