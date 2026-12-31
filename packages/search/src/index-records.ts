@@ -282,6 +282,7 @@ const collectIndexingErrors = (
   responses: PagefindNewFileResponse[],
 ): string[] => responses.flatMap((response) => response.errors)
 
+/** Indexes structured records into ./pagefind by default. Each record needs a language or locale. @see indexSite */
 export const indexRecords = async (
   options: SearchIndexRecordsOptions,
 ): Promise<SearchIndexRecordsResult> => {

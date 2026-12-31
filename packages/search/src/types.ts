@@ -6,7 +6,9 @@ export interface SearchFilters {
 }
 
 export interface SearchClientOptions {
+  /** Site path prefix for root-relative result URLs and the default bundle location. */
   basePath?: string
+  /** Directory containing pagefind.js. Defaults to /pagefind under basePath. */
   bundlePath?: string
 }
 
@@ -52,6 +54,7 @@ interface SearchFilterableDocument {
 }
 
 export interface SearchIndexOutputOptions {
+  /** Filesystem directory relative to the working directory, or an absolute path. */
   path?: string
 }
 

@@ -1,0 +1,14 @@
+# @blackwork/search
+
+> [Install](./README.md#install) Pagefind tools. Build an index in Node, serve its output, then query it in the browser.
+
+## Create a search index
+
+- [Crawl generated HTML](./README.md#index-a-static-site): `indexSite` from `@blackwork/search` reads `site` and writes to `<site>/pagefind` by default.
+- [Index structured records](./README.md#index-records): `indexRecords` from `@blackwork/search` accepts text and URLs directly. Supply `language` or a derivable `locale`. Its default destination is `pagefind` under the working directory.
+- [Index types](./dist/index.d.ts): choose `SearchIndexSiteOptions` or `SearchIndexRecordsOptions` for the input. Inspect both `indexingErrors` and `writeErrors` in the result.
+
+## Query in a browser
+
+- [Search and filter](./README.md#browser-client): import `createSearchClient` from `@blackwork/search/browser`. The root also exports it alongside Node indexers. `preload` warms a query, `search` returns `{ items, total }`, and `destroy` releases the loaded module.
+- [Client types](./dist/browser.d.ts): use `SearchClientSearchResult` for `search`, not the separate `SearchResults` model. `basePath` prefixes site URLs; `bundlePath` overrides the bundle directory, not the result URLs.

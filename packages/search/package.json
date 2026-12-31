@@ -1,13 +1,17 @@
 {
   "name": "@blackwork/search",
-  "version": "0.1.1",
-  "description": "Search package for Blackwork projects.",
+  "version": "0.1.2",
+  "description": "Pagefind indexing for static HTML and structured records, with a browser search client.",
   "author": "chengpeiquan <chengpeiquan@chengpeiquan.com>",
-  "homepage": "https://chengpeiquan.com",
+  "homepage": "https://github.com/chengpeiquan/blackwork/tree/main/packages/search#readme",
+  "bugs": {
+    "url": "https://github.com/chengpeiquan/blackwork/issues"
+  },
   "type": "module",
   "license": "MIT",
   "files": [
-    "dist"
+    "dist",
+    "llms.txt"
   ],
   "main": "./dist/index.cjs",
   "module": "./dist/index.mjs",
@@ -29,7 +33,8 @@
   },
   "keywords": [
     "search",
-    "react",
+    "pagefind",
+    "static-site",
     "blackwork"
   ],
   "scripts": {

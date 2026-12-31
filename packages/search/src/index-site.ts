@@ -37,6 +37,7 @@ const getMissingIndexError = (errors: string[]): Error => {
   )
 }
 
+/** Crawls a built site and writes to site/pagefind by default. @see indexRecords */
 export const indexSite = async (
   options: SearchIndexSiteOptions,
 ): Promise<SearchIndexSiteResult> => {

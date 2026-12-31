@@ -96,6 +96,7 @@ const normalizeResultItem = async (
   }
 }
 
+/** Lazily loads Pagefind on preload or search. After destroy, the next query initializes it again. */
 export const createSearchClient = (
   options: SearchClientOptions = {},
 ): SearchClient => {
