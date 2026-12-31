@@ -50,6 +50,7 @@ export const renderResolvedDocsRoute = async ({
   const compiled = await loadDocContent({
     config,
     entry: resolution.entry,
+    source,
   })
 
   const sectionConfig = getEntrySectionConfig(config, resolution.entry)

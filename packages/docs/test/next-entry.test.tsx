@@ -71,6 +71,8 @@ order: 2
 # Getting Started
 
 This guide gets you shipping quickly.
+
+::article[article/first-post]
 `,
   )
 
@@ -109,12 +111,15 @@ Adjust the docs experience.
     `---
 title: First Post
 description: Notes from the content lane.
+cover: /first.jpg
 order: 3
 ---
 
 # First Post
 
 This page should not render a docs sidebar.
+
+::collection[guide]
 `,
   )
 
@@ -322,6 +327,10 @@ describe('next root entry', () => {
 
     expect(docsHtml).toContain('data-docs-region="docs-shell"')
     expect(docsHtml).toContain('This guide gets you shipping quickly.')
+    expect(docsHtml).toContain('data-docs-region="article-card"')
+    expect(docsHtml).toContain('aria-label="First Post"')
+    expect(docsHtml).toContain('src="/first.jpg"')
+    expect(docsHtml).toContain('Notes from the content lane.')
 
     const contentPage = await docs.DocsPage({
       config,
@@ -334,6 +343,10 @@ describe('next root entry', () => {
 
     expect(contentHtml).toContain('data-docs-region="content-shell"')
     expect(contentHtml).toContain('This page should not render a docs sidebar.')
+    expect(contentHtml).toContain('data-docs-region="article-collection"')
+    expect(contentHtml).toContain('aria-label="Getting Started"')
+    expect(contentHtml).toContain('Primary getting started guide.')
+    expect(contentHtml).not.toContain('href="/guide"')
     expect(contentHtml).not.toContain('data-docs-region="sidebar"')
 
     const aliasPage = await docs.DocsPage({

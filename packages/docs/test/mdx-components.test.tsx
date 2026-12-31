@@ -109,7 +109,16 @@ test('built runtime artifacts expose only the intended public exports and match 
   const sourceRuntime = await importDocsRuntime()
   const builtRuntimeEsm = await importBuiltRuntimeEsm()
   const builtRuntimeCjs = requireBuiltRuntimeCjs()
-  const expectedKeys = ['defaultDocsComponents', 'mergeDocsComponents']
+  const expectedKeys = [
+    'ArticleCard',
+    'ArticleCollectionCard',
+    'ArticleRow',
+    'defaultDocsComponents',
+    'mergeDocsComponents',
+  ]
+  expect(sourceRuntime.defaultDocsComponents['article-card']).toBe(
+    sourceRuntime.ArticleCard,
+  )
   const sourceTableHtml = renderTable(
     sourceRuntime.defaultDocsComponents.table as React.ElementType,
     {

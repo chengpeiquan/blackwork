@@ -353,6 +353,36 @@ export default function DocsRoutePage({
 }
 ```
 
+## Article Cards
+
+Reference a page by its path within the current locale. Put the directive on
+its own line in Markdown or MDX:
+
+```md
+::article[guide/getting-started]
+```
+
+The card links to the canonical page and uses its title, optional `cover`, and
+`description` (or `desc`) from frontmatter. Missing pages and drafts render
+as plain text. To customize the card, override `mdx.components['article-card']`.
+
+## Article Collections
+
+Use a directory path relative to the current locale to recommend its first
+three pages in navigation order. Set `limit` to show a different number:
+
+```md
+::collection[guide]
+
+::collection[guide/deployment]{limit=5}
+```
+
+The directory index supplies the heading and the link to all pages. Without
+an index, the card shows the directory path and omits the link. The list skips
+the current page, drafts and archived pages. Empty collections are hidden.
+Override `article-collection` and `article-row` in `mdx.components` to customize
+the container and individual links.
+
 ## Tailwind Setup
 
 Import the Blackwork and docs package Tailwind entries explicitly:

@@ -13,6 +13,8 @@ import {
   type PropsWithChildren,
   type ReactNode,
 } from 'react'
+import { ArticleCard } from './article-card'
+import { ArticleCollectionCard, ArticleRow } from './article-collection'
 
 type DocsTableProps = PropsWithChildren<
   HTMLAttributes<HTMLTableElement> & { node?: unknown }
@@ -213,6 +215,9 @@ const pre: FC<DocsPreProps> = ({
 }
 
 export const defaultDocsComponents = mergeComponents(defaultComponents, {
+  'article-card': ArticleCard,
+  'article-collection': ArticleCollectionCard,
+  'article-row': ArticleRow,
   pre,
   table,
 }) satisfies ComponentMap
