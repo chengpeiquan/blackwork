@@ -33,6 +33,7 @@ const mergeSections = (
   ) as Record<string, DocsContentSectionConfig>
 }
 
+/** Loads content.config.ts under rootDir and applies inline overrides before normalization. @see defineConfig */
 export const defineDocsConfig = (
   config: DocsConfig | NormalizedDocsConfig = {},
   options: DefineDocsConfigOptions = {},

@@ -1,0 +1,18 @@
+# @blackwork/docs
+
+> Use this package for a Next.js documentation site. For one Markdown string, use `compile` from `@blackwork/machine` instead. [Install](./README.md#install)
+
+## Build and route pages
+
+- [Configuration](./README.md#minimal-config): `defineDocsConfig` reads content configuration and applies inline overrides. `defineConfig` normalizes supplied data only. Both are named exports of `@blackwork/docs`.
+- [Next.js integration](./README.md#nextjs-entry-files): `withBlackworkDocs` comes from `@blackwork/docs/next` and wraps Next config. Import `DocsRootLayout`, `DocsPage`, `generateMetadata`, `generateStaticParams` and `dynamicParams` from `@blackwork/docs`.
+- [Custom routing](./dist/index.d.ts): use `createDocsSource`, `resolveDocsRoute`, `buildDocsStaticParams` and `createDocMetadata` for lower-level routing. `processExportedDocs` operates on exported HTML.
+- [Navigation](./README.md#manual-sidebars): `buildSidebar`, `buildPager`, `buildHeaderNavigation` and `buildLocaleLinks` build navigation data, not React elements.
+
+## Render content
+
+- [Layouts](./dist/theme.d.ts): `@blackwork/docs/theme` exports `DefaultContentLayout` for an existing article body, `DefaultContentShell` and `DefaultDocsShell` for routed pages, `DefaultHomeShell`, `createHomeData`, `resolveThemeSlots`, `DefaultDocsHeader`, `DefaultDocsFooter`, `DefaultDocsLink`, `DefaultDocsToc` and `MobileDocsToc`.
+- [One page](./README.md#article-cards) or [a directory](./README.md#article-collections): use `::article[path]` or `::collection[path]`. `@blackwork/docs/runtime` exports `ArticleCard`, `ArticleCollectionCard`, `ArticleRow`, `defaultDocsComponents` and `mergeDocsComponents` for custom rendering.
+- [Styles](./README.md#tailwind-setup): import `@blackwork/docs/tailwind.css` after `blackwork/tailwind.css`.
+
+Type-only exports by path: [root](./dist/index.d.ts), [Next plugin](./dist/next.d.ts), [theme](./dist/theme.d.ts). Use the public package paths for imports.

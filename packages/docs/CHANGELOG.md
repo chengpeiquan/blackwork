@@ -1,3 +1,18 @@
+# [0.9.0](https://github.com/chengpeiquan/blackwork/compare/docs@0.8.2...docs@0.9.0) (2027-01-01)
+
+### Features
+
+- **article-cards:** reference one page with `::article[path]` or recommend a directory with `::collection[path]`. Customize `ArticleCard`, `ArticleCollectionCard` and `ArticleRow` through `@blackwork/docs/runtime` ([e426fe9](https://github.com/chengpeiquan/blackwork/commit/e426fe9)).
+- **prose:** improve mobile titles, heading hierarchy, inline links and code. Table cells now wrap while headers and row labels stay on one line ([25d55d8](https://github.com/chengpeiquan/blackwork/commit/25d55d8)).
+
+### Documentation
+
+- Use the bundled `llms.txt` to find configuration, routing, theme and runtime entry points.
+
+### Dependencies
+
+- Update `@blackwork/machine` to `0.3.0` for article and collection directives.
+
 ## [0.8.2](https://github.com/chengpeiquan/blackwork/compare/docs@0.8.1...docs@0.8.2) (2026-12-13)
 
 ### Dependencies

@@ -54,6 +54,7 @@ const normalizeContentConfig = (
   }
 }
 
+/** Normalizes inline settings without reading content.config.ts. @see defineDocsConfig */
 export const defineConfig = (config: DocsConfig = {}): NormalizedDocsConfig => {
   return {
     site: {

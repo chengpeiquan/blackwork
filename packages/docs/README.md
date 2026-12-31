@@ -20,9 +20,24 @@
 
 ## Install
 
+Use Next.js 16+ and React 19+. See the [entry guide](./llms.txt) for routing,
+theme and runtime imports.
+
 ```bash
 pnpm add @blackwork/docs blackwork next react react-dom
 ```
+
+To check configuration without reading any project files:
+
+```ts
+import { defineConfig } from '@blackwork/docs'
+
+const config = defineConfig({ content: { root: 'contents' } })
+console.log(config.content.root)
+```
+
+Use `defineDocsConfig` to load `content.config.ts` as well. Inline settings
+take precedence over discovered settings.
 
 ## Recommended Project Shape
 
@@ -369,7 +384,7 @@ as plain text. To customize the card, override `mdx.components['article-card']`.
 ## Article Collections
 
 Use a directory path relative to the current locale to recommend its first
-three pages in navigation order. Set `limit` to show a different number:
+three pages sorted by frontmatter `order`, then by URL. Set `limit` to show a different number:
 
 ```md
 ::collection[guide]
