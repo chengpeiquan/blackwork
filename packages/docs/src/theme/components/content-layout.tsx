@@ -43,7 +43,7 @@ export const DefaultContentLayout: React.FC<DefaultContentLayoutProps> = ({
               data-docs-region="article-header"
               className="flex flex-col gap-5"
             >
-              <h1 className="text-3xl font-semibold tracking-tight text-foreground">
+              <h1 className="text-2xl/snug font-semibold tracking-tight wrap-anywhere text-foreground sm:text-3xl">
                 {title}
               </h1>
 

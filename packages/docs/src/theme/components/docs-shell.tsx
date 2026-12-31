@@ -118,7 +118,7 @@ export const DefaultDocsShell: React.FC<DefaultDocsShellProps> = ({
               data-docs-region="article-header"
               className="flex flex-col gap-3 border-b border-border/60 pb-6"
             >
-              <h1 className="text-3xl font-semibold tracking-tight text-balance text-foreground">
+              <h1 className="text-2xl/snug font-semibold tracking-tight text-balance wrap-anywhere text-foreground sm:text-3xl">
                 {entry.title}
               </h1>
 
