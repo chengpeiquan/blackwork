@@ -1,3 +1,14 @@
+## [0.18.1](https://github.com/chengpeiquan/blackwork/compare/blackwork@0.18.0...blackwork@0.18.1) (2027-01-01)
+
+### Bug Fixes
+
+- **alert-dialog:** prevent the backdrop from flashing on close and respect reduced motion preferences ([09b90cd](https://github.com/chengpeiquan/blackwork/commit/09b90cd)).
+- **checkbox:** apply disabled styles when Base UI marks the control as disabled ([599e7fc](https://github.com/chengpeiquan/blackwork/commit/599e7fc)).
+
+### Documentation
+
+- Find client, server and form components by task in the bundled `llms.txt` and `components.md`. The examples now cover required footer content and the CommonJS lint plugin import.
+
 # [0.18.0](https://github.com/chengpeiquan/blackwork/compare/blackwork@0.17.0...blackwork@0.18.0) (2026-12-13)
 
 ### Features

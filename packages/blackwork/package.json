@@ -1,13 +1,18 @@
 {
   "name": "blackwork",
-  "version": "0.18.0",
+  "version": "0.18.1",
   "description": "Blackwork Tattoo style React UI layout for blogs, documentation sites, and other content-driven websites.",
   "author": "chengpeiquan <chengpeiquan@chengpeiquan.com>",
   "homepage": "https://ui.chengpeiquan.com",
+  "bugs": {
+    "url": "https://github.com/chengpeiquan/blackwork/issues"
+  },
   "type": "module",
   "license": "MIT",
   "files": [
-    "dist"
+    "dist",
+    "llms.txt",
+    "components.md"
   ],
   "sideEffects": [
     "**/*.css"

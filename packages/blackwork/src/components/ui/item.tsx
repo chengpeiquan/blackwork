@@ -7,6 +7,7 @@ export interface ItemProps extends ComponentProps<'div'> {
   description?: ReactNode
 }
 
+/** A presentation row with optional media and actions. For file status, see Attachment. */
 export const Item = ({
   media,
   actions,

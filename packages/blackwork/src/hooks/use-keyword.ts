@@ -17,6 +17,7 @@ export interface UseKeywordOptions {
   throttleWait?: number
 }
 
+/** Throttles onKeywordUpdate (default 10 ms). setKeyword updates directly; the caller runs the search. */
 export const useKeyword = ({
   defaultValue = '',
   throttleWait = 10,

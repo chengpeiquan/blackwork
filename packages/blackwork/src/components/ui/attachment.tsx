@@ -7,6 +7,7 @@ export interface AttachmentProps extends Omit<ItemProps, 'children'> {
   statusLabel?: ReactNode
 }
 
+/** Displays a file and its status. Supply upload and removal actions in your app. @see Item */
 export const Attachment = ({
   filename,
   statusLabel,

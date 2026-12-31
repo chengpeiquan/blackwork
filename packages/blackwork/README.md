@@ -14,12 +14,15 @@
 
 Blackwork Tattoo style React UI layout for blogs, documentation sites, and other content-driven websites.
 
+Find a component by task in the [entry guide](./llms.txt) or browse the
+[component index](./components.md) by import path.
+
 ## Install
 
 If the app already has React 19+ and Tailwind CSS v4, install this package:
 
 ```bash
-pnpm add blackwork
+pnpm add blackwork @bassist/utils clsx tailwind-merge
 ```
 
 Add this only when you use `blackwork/form`:
@@ -69,7 +72,7 @@ const Page = () => {
         </AlertDescription>
       </Alert>
 
-      <LayoutFooter />
+      <LayoutFooter>Blackwork</LayoutFooter>
     </LayoutMain>
   )
 }
@@ -77,23 +80,12 @@ const Page = () => {
 export default Page
 ```
 
-In client components:
+For interactive controls, import from `blackwork` in a client component.
+For a form that owns field state and validation, use `blackwork/form`:
 
 ```tsx
 'use client'
 
-import {
-  Avatar,
-  AvatarFallback,
-  AvatarImage,
-  ScrollToTop,
-  ThemeToggle,
-  useKeyword,
-} from 'blackwork'
-
-// Icons: import from `lucide-react`. `blackwork/icons` has been removed.
-
-// Form (TanStack Form + Field)
 import { FieldGroup, Form, useAppForm } from 'blackwork/form'
 
 export const ExampleForm = () => {
@@ -203,6 +195,7 @@ export default {
 ```
 
 For ESLint flat config, import the default export from `blackwork/lint` and register it as `plugins: { blackwork }` alongside the same `rules` in your JSX configuration.
+In CommonJS, `require('blackwork/lint')` returns the plugin directly.
 
 ## Icons
 

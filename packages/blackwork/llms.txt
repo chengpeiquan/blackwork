@@ -1,0 +1,16 @@
+# blackwork
+
+> React 19 UI. Choose the rendering boundary first, then look up a named export in the [component index](./components.md).
+
+## Build a page
+
+- [Server-rendered layout](./README.md#usage): use `blackwork/rsc` for `LayoutMain`, `Card`, `Alert`, `ThemeScript` and other static primitives. For a generic row use `Item`; for a filename and upload status use `Attachment`. The app owns uploads.
+- [Interactive controls](./README.md#popovers): import `Popover`, `Dialog`, `Select`, `ThemeProvider` and hooks from `blackwork`. Use `Popover` for anchored content and `Dialog` for a modal task.
+- [Search and feedback](./components.md#search-and-feedback): `useKeyword` throttles input updates; `QuickSearch` presents results. Supply your own search backend. Use `Spinner` for ongoing work or `Skeleton` to reserve space.
+- [Form state](./README.md#usage): install `@tanstack/react-form` for `useAppForm` and `Form` from `blackwork/form`. For presentation alone, use `Field` and `Input` from `blackwork/rsc`.
+
+## Configure a project
+
+- [Tailwind v4](./README.md#usage): import `blackwork/tailwind.css` for component scanning, tokens and globals. Use `blackwork/theme.css` and `blackwork/ui-globals.css` for styles without scanning.
+- [Lint JSX controls](./README.md#linting-ui-controls): load `blackwork/lint` as an Oxlint JS plugin or use its default export in ESLint. Enable `blackwork/prefer-controls`; `allow` keeps specific native controls.
+- [Icon migration](./README.md#icons): `blackwork/icons` was removed. Import generic icons from `lucide-react`.
