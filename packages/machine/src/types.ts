@@ -14,10 +14,35 @@ export interface HeadingItem {
   children?: HeadingItem[]
 }
 
+export interface ArticleReference {
+  href: string
+  title: string
+  description?: string
+  cover?: string
+}
+
+export type ResolveArticle = (
+  slug: string,
+) => ArticleReference | null | Promise<ArticleReference | null>
+
+export interface ArticleCollection {
+  title: string
+  href?: string
+  total: number
+  label?: string
+  items: ArticleReference[]
+}
+
+export type ResolveCollection = (
+  id: string,
+) => ArticleCollection | null | Promise<ArticleCollection | null>
+
 export interface CompileOptions {
   format?: 'markdown' | 'mdx'
   includeHtml?: boolean
   components?: ComponentMap
+  resolveArticle?: ResolveArticle
+  resolveCollection?: ResolveCollection
 }
 
 export interface CompileResult extends FrontmatterParseResult {

@@ -29,7 +29,7 @@ export const compileMdxSource = async (
     format: 'mdx',
     outputFormat: 'function-body',
     development: false,
-    remarkPlugins: createRemarkPlugins(),
+    remarkPlugins: createRemarkPlugins(options),
     rehypePlugins: createRehypePlugins({
       includeSanitize: false,
       includeStringify: false,

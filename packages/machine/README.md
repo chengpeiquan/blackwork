@@ -25,6 +25,38 @@ const result = await compile(`# Hello`)
 await Markdown({ source: '# Hello' })
 ```
 
+## Article References
+
+Use `::article[slug]` on a separate line in Markdown or MDX. Supply a
+`resolveArticle` function that returns metadata or `null` for unknown slugs.
+The resolver can be asynchronous. Register an `article-card` component to
+render interactive cards, or omit it for a plain linked title and description.
+Use absolute URLs when generating feeds.
+
+```ts
+import { compile } from '@blackwork/machine'
+
+const { html } = await compile('::article[overview]', {
+  resolveArticle: (slug) =>
+    slug === 'overview'
+      ? { href: 'https://example.com/overview', title: 'Overview' }
+      : null,
+})
+```
+
+## Article Collections
+
+`::collection[engineering]` shows up to three articles. Use
+`::collection[engineering]{limit=5}` to change the limit. Supply a synchronous
+or asynchronous `resolveCollection(id)` returning `{ title, href, total, items }`.
+Each item is an `ArticleReference`. Return the items in display order, excluding
+the current page. Set `label` to localize the link, or omit `href` if the
+collection has no landing page. Empty or unknown collections are hidden.
+
+Register `article-collection` and `article-row` components to render cards.
+Without these components, the compiler emits a title and a list of links
+suitable for feed readers. Use absolute URLs for both the collection and items.
+
 ## Default Components
 
 `@blackwork/machine` ships with a default renderer for common Markdown / MDX

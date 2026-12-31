@@ -49,9 +49,18 @@ export const createRehypePlugins = ({
       rehypeSanitize,
       {
         clobberPrefix: '',
-        tagNames: [...(defaultSchema.tagNames ?? []), 'video'],
+        tagNames: [
+          ...(defaultSchema.tagNames ?? []),
+          'video',
+          'article-card',
+          'article-collection',
+          'article-row',
+        ],
         attributes: {
           ...(defaultSchema.attributes ?? {}),
+          'article-card': ['href', 'title', 'description', 'cover'],
+          'article-row': ['href', 'title', 'description', 'cover'],
+          'article-collection': ['href', 'title', 'label', 'total'],
           video: [
             'src',
             'poster',

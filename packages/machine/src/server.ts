@@ -1,4 +1,8 @@
 export type {
+  ArticleCollection,
+  ResolveCollection,
+  ArticleReference,
+  ResolveArticle,
   CompileOptions,
   CompileResult,
   FrontmatterParseResult,

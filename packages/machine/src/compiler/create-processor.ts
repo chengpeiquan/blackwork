@@ -5,7 +5,7 @@ import remarkRehype from 'remark-rehype'
 import { unified } from 'unified'
 import { defaultComponents } from '../runtime/default-components'
 import { mergeComponents } from '../runtime/merge-components'
-import type { ComponentMap, HeadingItem } from '../types'
+import type { CompileOptions, HeadingItem } from '../types'
 import { createRemarkPlugins } from './remark-plugins'
 import { createRehypePlugins } from './rehype-plugins'
 
@@ -13,14 +13,16 @@ const isHeadingItem = (value: unknown): value is HeadingItem => {
   return isObject(value) && typeof value.id === 'string' && value.id.length > 0
 }
 
-export const createHtmlProcessor = () => {
+export const createHtmlProcessor = (
+  resolvers: Pick<CompileOptions, 'resolveArticle' | 'resolveCollection'>,
+) => {
   return unified()
-    .use(createRemarkPlugins())
+    .use(createRemarkPlugins(resolvers))
     .use(remarkRehype)
     .use(createRehypePlugins())
 }
 
-export const createReactProcessor = (components: ComponentMap = {}) => {
+export const createReactProcessor = (options: CompileOptions) => {
   const jsx = _jsx as RehypeReactOptions['jsx']
   const jsxs = _jsxs as RehypeReactOptions['jsxs']
 
@@ -28,7 +30,7 @@ export const createReactProcessor = (components: ComponentMap = {}) => {
     Fragment,
     components: mergeComponents(
       defaultComponents,
-      components,
+      options.components,
     ) as RehypeReactOptions['components'],
     ignoreInvalidStyle: true,
     jsx,
@@ -39,7 +41,7 @@ export const createReactProcessor = (components: ComponentMap = {}) => {
   } satisfies RehypeReactOptions
 
   return unified()
-    .use(createRemarkPlugins())
+    .use(createRemarkPlugins(options))
     .use(remarkRehype)
     .use(createRehypePlugins())
     .use(rehypeReact, reactOptions)

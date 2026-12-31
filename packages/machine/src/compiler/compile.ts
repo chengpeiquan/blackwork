@@ -1,5 +1,6 @@
 import React from 'react'
 import { parseFrontmatter } from '../frontmatter'
+import { cacheResolver } from '../plugins/remark-article'
 import { compileMdxSource } from './compile-mdx'
 import {
   createHtmlProcessor,
@@ -21,13 +22,22 @@ export const compile = async (
   source: string,
   options: CompileOptions = {},
 ): Promise<CompileResult> => {
+  const resolvers = {
+    resolveArticle:
+      options.resolveArticle && cacheResolver(options.resolveArticle),
+    resolveCollection:
+      options.resolveCollection && cacheResolver(options.resolveCollection),
+  }
   if (options.format === 'mdx') {
-    return compileMdxSource(source, options)
+    return compileMdxSource(source, { ...options, ...resolvers })
   }
 
   const { frontmatter, body } = parseFrontmatter(source)
-  const htmlFile = await createHtmlProcessor().process(body)
-  const reactFile = await createReactProcessor(options.components).process(body)
+  const htmlFile = await createHtmlProcessor(resolvers).process(body)
+  const reactFile = await createReactProcessor({
+    ...options,
+    ...resolvers,
+  }).process(body)
 
   return {
     frontmatter,
