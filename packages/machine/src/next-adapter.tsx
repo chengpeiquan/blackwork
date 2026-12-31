@@ -92,6 +92,7 @@ const getFileName = (preNode?: Element) => {
   return isString(title) ? title : ''
 }
 
+/** Returns only the link, image, code and video overrides. @see createNextComponents */
 export const createNextComponentOverrides = ({
   CodeBlock,
   ExternalLink,
@@ -171,6 +172,7 @@ export const createNextComponentOverrides = ({
   }
 }
 
+/** Returns the default component map merged with the Next.js overrides. */
 export const createNextComponents = (options: NextAdapterOptions) => {
   return mergeComponents(
     defaultComponents,

@@ -14,16 +14,28 @@
 
 `@blackwork/machine` is a tattoo-machine-inspired Markdown and MDX engine for Blackwork-based blogs and documentation sites.
 
+## Install
+
+```bash
+pnpm add @blackwork/machine blackwork react react-dom
+```
+
+Use React 19+. See the [entry guide](./llms.txt) for the compiler, client
+runtime and Next.js adapter.
+
 ## Usage
 
 ```tsx
-import { Markdown, compile } from '@blackwork/machine'
+import { compile } from '@blackwork/machine/server'
 
 const result = await compile(`# Hello`)
 
-// Server component usage
-await Markdown({ source: '# Hello' })
+console.log(result.html, result.headings)
 ```
+
+Use `parseFrontmatter` when you only need metadata and the uncompiled body.
+For React output, `Markdown` and `MDXContent` from `@blackwork/machine` return
+the compiled element. Only compile trusted MDX: it executes JavaScript.
 
 ## Article References
 
@@ -64,14 +76,14 @@ elements. You can use the built-in mapping directly or merge your own overrides
 on top of it.
 
 ```tsx
-import { defaultComponents, mergeComponents } from '@blackwork/machine'
+import { Markdown, defaultComponents, mergeComponents } from '@blackwork/machine'
 
 const components = mergeComponents(defaultComponents, {
-  a: CustomLink,
+  strong: 'mark',
 })
 
 await Markdown({
-  source: '# Hello',
+  source: 'Read **this** first.',
   components,
 })
 ```
@@ -80,18 +92,30 @@ await Markdown({
 
 For Next.js projects, `@blackwork/machine/next-adapter` provides helpers to wire
 up `next/image`, navigation links, and a custom `CodeBlock` without tying the
-core package to Next.js.
+core package to Next.js. Use `createNextComponents` for a full component map.
+Use `createNextComponentOverrides` with `mergeDocsComponents` when extending an
+existing Docs renderer.
 
 ```tsx
+import { CodeBlock, Markdown } from '@blackwork/machine'
 import { createNextComponents } from '@blackwork/machine/next-adapter'
 import Image from 'next/image'
-import { ExternalLink, Link } from '@/navigation'
-import { CodeBlock } from '@/core/parser/components/code-block'
+import Link from 'next/link'
+import type { PropsWithChildren } from 'react'
+
+const ExternalLink = ({ href, children }: PropsWithChildren<{ href: string }>) => (
+  <a href={href}>{children}</a>
+)
+
+const AdapterImage = ({ src, alt, ...props }: Record<string, unknown>) => {
+  if (typeof src !== 'string' || !src) return null
+  return <Image {...props} src={src} alt={typeof alt === 'string' ? alt : ''} />
+}
 
 const components = createNextComponents({
   CodeBlock,
   ExternalLink,
-  Image,
+  Image: AdapterImage,
   Link,
 })
 

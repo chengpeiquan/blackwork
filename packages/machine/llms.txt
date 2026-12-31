@@ -1,0 +1,16 @@
+# @blackwork/machine
+
+> [Install and compile](./README.md#usage) Markdown or trusted MDX. For file discovery, routes and navigation use `@blackwork/docs`.
+
+## Choose an entry
+
+- [Server compilation](./dist/server.d.ts): `@blackwork/machine/server` exports `parseFrontmatter` for metadata and body only, `compile` for HTML, JSX and headings, and `createMachine` for reusable defaults. `remarkHeadingId` and `remarkVideo` are remark plugins.
+- [React rendering](./dist/index.d.ts): `@blackwork/machine` also exports those server functions plus `Markdown`, `MDXContent`, `CodeBlock`, `defaultComponents` and `mergeComponents`. Use `MDXContent` for trusted JSX input.
+- [Client components](./dist/runtime.d.ts): import `CodeBlock`, `defaultComponents` and `mergeComponents` from `@blackwork/machine/runtime` to avoid importing the compiler.
+- [Next.js adapter](./README.md#next-adapter): `@blackwork/machine/next-adapter` exports `createNextComponentOverrides` for layering over an existing map and `createNextComponents` for a complete map. [Adapter types](./dist/next-adapter.d.ts)
+- [Tailwind v4](./README.md#tailwind-css-v4): import `@blackwork/machine/tailwind.css` for runtime styles.
+
+## Recommend reading
+
+- [One article](./README.md#article-references): resolve `::article[slug]` with `resolveArticle` returning an `ArticleReference` or `null`.
+- [Related posts](./README.md#article-collections): resolve `::collection[id]` with `resolveCollection`. Return an ordered `ArticleCollection`; the compiler takes three items by default. For RSS supply absolute URLs and omit card components.

@@ -1,3 +1,17 @@
+# [0.3.0](https://github.com/chengpeiquan/blackwork/compare/machine@0.2.3...machine@0.3.0) (2027-01-01)
+
+### Features
+
+- **directives:** use `resolveArticle` and `resolveCollection` to turn `::article[slug]` and `::collection[id]` into linked recommendations in Markdown and MDX. Collections show three items by default. For feeds, supply absolute URLs and omit the card renderers ([c7ebcd0](https://github.com/chengpeiquan/blackwork/commit/c7ebcd0)).
+
+### Bug Fixes
+
+- **mdx:** use supported responsive breakpoints for figures in the default renderer and Next.js adapter ([97bbd7f](https://github.com/chengpeiquan/blackwork/commit/97bbd7f)).
+
+### Documentation
+
+- Use the bundled `llms.txt` to choose between the compiler, client runtime and Next.js adapter. The adapter example now uses public imports.
+
 ## [0.2.3](https://github.com/chengpeiquan/blackwork/compare/machine@0.2.2...machine@0.2.3) (2026-12-13)
 
 ### Bug Fixes
