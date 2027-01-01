@@ -70,7 +70,10 @@ export const remarkArticle = (resolve: ResolveArticle, renderCard: boolean) => {
         node.data = renderCard
           ? {
               hName: 'article-card',
-              hProperties: articleProperties(article),
+              hProperties: {
+                ...articleProperties(article),
+                date: article.date,
+              },
               hChildren: [],
             }
           : articleHtml(article)

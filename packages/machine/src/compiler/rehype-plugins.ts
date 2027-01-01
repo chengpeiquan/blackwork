@@ -58,7 +58,7 @@ export const createRehypePlugins = ({
         ],
         attributes: {
           ...(defaultSchema.attributes ?? {}),
-          'article-card': ['href', 'title', 'description', 'cover'],
+          'article-card': ['href', 'title', 'description', 'cover', 'date'],
           'article-row': ['href', 'title', 'description', 'cover'],
           'article-collection': ['href', 'title', 'label', 'total'],
           video: [

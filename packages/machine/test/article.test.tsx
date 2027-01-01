@@ -5,12 +5,15 @@ import { compile, type ArticleReference } from '../src'
 const article = {
   href: 'https://blog.example/article/demo',
   title: 'One & two',
+  date: '2021-02-18',
   description: '<script>demo</script>',
   cover: '/demo.jpg',
 }
 
-const Card = ({ title, cover }: ArticleReference) => (
-  <aside data-cover={cover}>{title}</aside>
+const Card = ({ title, cover, date }: ArticleReference) => (
+  <aside data-cover={cover} data-date={date}>
+    {title}
+  </aside>
 )
 
 test.each(['markdown', 'mdx'] as const)(
@@ -29,7 +32,7 @@ test.each(['markdown', 'mdx'] as const)(
     expect(result.headings).toHaveLength(1)
     expect(
       renderToStaticMarkup(result.jsxElement).match(
-        /<aside data-cover="\/demo.jpg">One &amp; two<\/aside>/gu,
+        /<aside data-cover="\/demo.jpg" data-date="2021-02-18">One &amp; two<\/aside>/gu,
       ),
     ).toHaveLength(2)
 

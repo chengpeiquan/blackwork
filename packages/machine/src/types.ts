@@ -17,6 +17,7 @@ export interface HeadingItem {
 export interface ArticleReference {
   href: string
   title: string
+  date?: string
   description?: string
   cover?: string
 }

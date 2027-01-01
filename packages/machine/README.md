@@ -43,7 +43,9 @@ Use `::article[slug]` on a separate line in Markdown or MDX. Supply a
 `resolveArticle` function that returns metadata or `null` for unknown slugs.
 The resolver can be asynchronous. Register an `article-card` component to
 render interactive cards, or omit it for a plain linked title and description.
-Use absolute URLs when generating feeds.
+Set `date` to the publication date (`YYYY-MM-DD`) for renderers that display it.
+Use absolute URLs when generating feeds. The plain HTML fallback keeps the
+description even when the card displays a date instead.
 
 ```ts
 import { compile } from '@blackwork/machine'
@@ -51,7 +53,7 @@ import { compile } from '@blackwork/machine'
 const { html } = await compile('::article[overview]', {
   resolveArticle: (slug) =>
     slug === 'overview'
-      ? { href: 'https://example.com/overview', title: 'Overview' }
+      ? { href: 'https://example.com/overview', title: 'Overview', date: '2021-02-18' }
       : null,
 })
 ```
