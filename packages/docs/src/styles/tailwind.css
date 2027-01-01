@@ -20,6 +20,12 @@
   }
 
   .prose[data-docs-region='article-body']
+    > [data-docs-region='article-card']
+    + :where(h1, h2, h3, h4, h5, h6):not(.not-prose) {
+    @apply mt-14 sm:mt-16;
+  }
+
+  .prose[data-docs-region='article-body']
     :where(figure):not(:where([class~='not-prose'], [class~='not-prose'] *)) {
     margin-block: 3rem;
   }
