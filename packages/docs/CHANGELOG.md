@@ -1,3 +1,13 @@
+## [0.9.1](https://github.com/chengpeiquan/blackwork/compare/docs@0.9.0...docs@0.9.1) (2027-01-01)
+
+### Changes
+
+- **article-cards:** `::article[path]` now renders a compact reference with a left border, an optional thumbnail and a full, wrapping title. The publication date replaces the summary when available. Collections keep their summaries ([e2cd653](https://github.com/chengpeiquan/blackwork/commit/e2cd653)).
+
+### Dependencies
+
+- Update `@blackwork/machine` to `0.3.1` to pass publication dates to article cards.
+
 # [0.9.0](https://github.com/chengpeiquan/blackwork/compare/docs@0.8.2...docs@0.9.0) (2027-01-01)
 
 ### Features
