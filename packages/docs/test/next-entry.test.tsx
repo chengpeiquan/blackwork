@@ -112,6 +112,7 @@ Adjust the docs experience.
 title: First Post
 description: Notes from the content lane.
 cover: /first.jpg
+date: 2021-02-18
 order: 3
 ---
 
@@ -330,7 +331,9 @@ describe('next root entry', () => {
     expect(docsHtml).toContain('data-docs-region="article-card"')
     expect(docsHtml).toContain('aria-label="First Post"')
     expect(docsHtml).toContain('src="/first.jpg"')
-    expect(docsHtml).toContain('Notes from the content lane.')
+    expect(docsHtml).toContain('dateTime="2021-02-18"')
+    expect(docsHtml).toContain('2021.02.18')
+    expect(docsHtml).not.toContain('Notes from the content lane.')
 
     const contentPage = await docs.DocsPage({
       config,

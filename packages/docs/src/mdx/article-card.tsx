@@ -1,41 +1,59 @@
 import type { ArticleReference } from '@blackwork/machine'
-import { Card, CardDescription } from 'blackwork/rsc'
 import { ArrowRight } from 'lucide-react'
 import type { FC } from 'react'
+
+const publicationDay = (date?: string) => {
+  const match = date?.match(/^(\d{4})[-/](\d{1,2})[-/](\d{1,2})(?:[T ]|$)/u)
+  if (!match) return undefined
+  const [, year, month, day] = match
+  const iso = `${year}-${month.padStart(2, '0')}-${day.padStart(2, '0')}`
+  const parsed = new Date(iso)
+  return Number.isFinite(parsed.getTime()) &&
+    parsed.toISOString().startsWith(iso)
+    ? iso
+    : undefined
+}
 
 export const ArticleCard: FC<ArticleReference> = ({
   href,
   title,
-  description,
+  date,
   cover,
-}) => (
-  <a
-    href={href}
-    aria-label={title}
-    className="not-prose group my-5 block rounded-lg focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:outline-none"
-    data-docs-region="article-card"
-  >
-    <Card className="flex items-center gap-3 p-3 transition-colors group-hover:border-foreground/40 group-hover:bg-muted/40 sm:gap-5 sm:p-4">
+}) => {
+  const day = publicationDay(date)
+  return (
+    <a
+      href={href}
+      aria-label={title}
+      className="not-prose group my-4 flex w-fit max-w-[min(100%,32.5rem)] items-start gap-3 border-s-2 border-foreground/30 py-0.5 ps-3 transition-colors hover:border-foreground/70 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ring sm:gap-3.5 sm:ps-3.5"
+      data-docs-region="article-card"
+    >
       {cover && (
         <img
           alt=""
           src={cover}
           loading="lazy"
-          className="aspect-5/4 w-1/4 max-w-40 shrink-0 rounded-md bg-muted object-cover"
+          className="aspect-5/4 w-15 shrink-0 rounded-md bg-muted object-cover opacity-90 group-hover:opacity-100 sm:w-[65px]"
         />
       )}
-      <div className="min-w-0 flex-1 space-y-1.5 wrap-anywhere sm:space-y-2">
-        <div className="text-sm/snug font-semibold sm:text-lg">{title}</div>
-        {description && (
-          <CardDescription className="line-clamp-2 text-xs/relaxed sm:text-sm">
-            {description}
-          </CardDescription>
+      <span className="min-w-0 self-start">
+        <span className="block text-base/6 font-semibold text-balance wrap-anywhere text-foreground group-hover:underline group-hover:underline-offset-4">
+          {title}
+          {'\u00a0'}
+          <ArrowRight
+            aria-hidden="true"
+            className="inline-block size-4 align-[-2px] text-muted-foreground group-hover:text-foreground"
+          />
+        </span>
+        {day && (
+          <time
+            dateTime={day}
+            className="mt-0.5 block text-[13px]/[18px] text-muted-foreground"
+          >
+            {day.replaceAll('-', '.')}
+          </time>
         )}
-      </div>
-      <ArrowRight
-        aria-hidden="true"
-        className="size-4 shrink-0 text-muted-foreground group-hover:text-foreground sm:size-5"
-      />
-    </Card>
-  </a>
-)
+      </span>
+    </a>
+  )
+}

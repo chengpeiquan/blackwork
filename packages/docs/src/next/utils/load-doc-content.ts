@@ -38,7 +38,17 @@ export const loadDocContent = async ({
         entry.locale,
         slug.split('/').filter(Boolean),
       )
-      return target && published(target) ? toReference(target) : null
+      if (!target || !published(target)) return null
+      const { date } = target.frontmatter
+      return {
+        ...toReference(target),
+        date:
+          date instanceof Date
+            ? date.toISOString()
+            : typeof date === 'string'
+              ? date
+              : undefined,
+      }
     },
     resolveCollection: (id) => {
       const path = id.split('/').filter(Boolean)

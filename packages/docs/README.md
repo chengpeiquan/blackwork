@@ -377,9 +377,11 @@ its own line in Markdown or MDX:
 ::article[guide/getting-started]
 ```
 
-The card links to the canonical page and uses its title, optional `cover`, and
-`description` (or `desc`) from frontmatter. Missing pages and drafts render
-as plain text. To customize the card, override `mdx.components['article-card']`.
+The inline reference links to the canonical page. It shows the full title,
+an optional thumbnail (`cover`) and the publication date (`date: 2021-02-18`)
+beside a vertical rule. Missing pages and drafts render as plain text.
+The default single reference no longer shows `description`. Collections still
+show summaries. Override `mdx.components['article-card']` for a custom layout.
 
 ## Article Collections
 

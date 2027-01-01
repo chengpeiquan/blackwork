@@ -15,6 +15,11 @@
   }
 
   .prose[data-docs-region='article-body']
+    > p:has(+ [data-docs-region='article-card']) {
+    margin-bottom: 1rem;
+  }
+
+  .prose[data-docs-region='article-body']
     :where(figure):not(:where([class~='not-prose'], [class~='not-prose'] *)) {
     margin-block: 3rem;
   }
