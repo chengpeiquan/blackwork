@@ -1,3 +1,9 @@
+## [0.3.1](https://github.com/chengpeiquan/blackwork/compare/machine@0.3.0...machine@0.3.1) (2027-01-01)
+
+### Features
+
+- **directives:** return an optional `date` (`YYYY-MM-DD`) from `resolveArticle` to pass the publication date to `article-card` in Markdown and MDX. The HTML fallback for feeds still includes the linked title and description ([6c31ca3](https://github.com/chengpeiquan/blackwork/commit/6c31ca3)).
+
 # [0.3.0](https://github.com/chengpeiquan/blackwork/compare/machine@0.2.3...machine@0.3.0) (2027-01-01)
 
 ### Features
